@@ -30,7 +30,7 @@ struct ExerciseInfoSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Done") { dismiss() }
+                    Button(L("common.done", defaultValue: "Done")) { dismiss() }
                 }
             }
         }
@@ -48,7 +48,7 @@ struct ExerciseInfoSheet: View {
                         Image(systemName: "photo.on.rectangle.angled")
                             .font(.largeTitle)
                             .foregroundStyle(.tertiary)
-                        Text("Diagrams & Videos Coming Soon")
+                        Text(L("exerciseInfo.mediaComingSoon", defaultValue: "Diagrams & Videos Coming Soon"))
                             .font(.subheadline)
                             .foregroundStyle(.tertiary)
                     }
@@ -60,7 +60,7 @@ struct ExerciseInfoSheet: View {
 
     private var musclesSection: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Muscles Worked")
+            Text(L("exerciseInfo.musclesWorked", defaultValue: "Muscles Worked"))
                 .font(.headline)
 
             HStack(spacing: 8) {
@@ -95,7 +95,7 @@ struct ExerciseInfoSheet: View {
 
     private var instructionsSection: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Label("How to Perform", systemImage: "figure.strengthtraining.traditional")
+            Label(L("library.howToPerform", defaultValue: "How to Perform"), systemImage: "figure.strengthtraining.traditional")
                 .font(.headline)
 
             Text(exercise.instructions)
@@ -109,7 +109,7 @@ struct ExerciseInfoSheet: View {
 
     private var mistakesSection: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Label("Common Mistakes", systemImage: "exclamationmark.triangle")
+            Label(L("library.commonMistakes", defaultValue: "Common Mistakes"), systemImage: "exclamationmark.triangle")
                 .font(.headline)
                 .foregroundStyle(.orange)
 

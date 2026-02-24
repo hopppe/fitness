@@ -10,6 +10,8 @@ final class ExerciseLog {
     var targetSets: Int
     var targetRepMin: Int
     var targetRepMax: Int
+    var restSeconds: Int = 90
+    var supersetGroupId: UUID?
     var isCompleted: Bool
     var isSkipped: Bool
 
@@ -25,7 +27,9 @@ final class ExerciseLog {
         exerciseName: String,
         targetSets: Int,
         targetRepMin: Int,
-        targetRepMax: Int
+        targetRepMax: Int,
+        restSeconds: Int = 90,
+        supersetGroupId: UUID? = nil
     ) {
         self.id = UUID()
         self.orderIndex = orderIndex
@@ -34,6 +38,8 @@ final class ExerciseLog {
         self.targetSets = targetSets
         self.targetRepMin = targetRepMin
         self.targetRepMax = targetRepMax
+        self.restSeconds = restSeconds
+        self.supersetGroupId = supersetGroupId
         self.isCompleted = false
         self.isSkipped = false
     }
@@ -46,14 +52,26 @@ final class ExerciseLog {
         setLogs.filter(\.isCompleted).count
     }
 
+    var completedWorkingSets: Int {
+        setLogs.filter { $0.isCompleted && $0.setType != .warmup }.count
+    }
+
+    var workingSetCount: Int {
+        setLogs.filter { $0.setType == .working || $0.setType == .amrap }.count
+    }
+
+    var warmupSetCount: Int {
+        setLogs.filter { $0.setType == .warmup }.count
+    }
+
     var totalVolume: Double {
-        setLogs.filter(\.isCompleted).reduce(0) { total, set in
+        setLogs.filter { $0.isCompleted && $0.setType != .warmup }.reduce(0) { total, set in
             total + (set.weight * Double(set.repsCompleted))
         }
     }
 
     var bestSet: SetLog? {
-        setLogs.filter(\.isCompleted).max { a, b in
+        setLogs.filter { $0.isCompleted && $0.setType != .warmup }.max { a, b in
             (a.weight * Double(a.repsCompleted)) < (b.weight * Double(b.repsCompleted))
         }
     }

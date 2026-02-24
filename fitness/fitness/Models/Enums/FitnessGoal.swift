@@ -11,21 +11,21 @@ enum FitnessGoal: String, Codable, CaseIterable, Identifiable {
 
     var displayName: String {
         switch self {
-        case .buildMuscle: return String(localized: "goal.buildMuscle", defaultValue: "Build Muscle")
-        case .getLean: return String(localized: "goal.getLean", defaultValue: "Get Lean / Toned")
-        case .buildStrength: return String(localized: "goal.buildStrength", defaultValue: "Build Strength")
-        case .loseWeight: return String(localized: "goal.loseWeight", defaultValue: "Lose Weight")
-        case .generalFitness: return String(localized: "goal.generalFitness", defaultValue: "General Fitness")
+        case .buildMuscle: return L("goal.buildMuscle", defaultValue: "Build Muscle")
+        case .getLean: return L("goal.getLean", defaultValue: "Get Lean / Toned")
+        case .buildStrength: return L("goal.buildStrength", defaultValue: "Build Strength")
+        case .loseWeight: return L("goal.loseWeight", defaultValue: "Lose Weight")
+        case .generalFitness: return L("goal.generalFitness", defaultValue: "General Fitness")
         }
     }
 
     var subtitle: String {
         switch self {
-        case .buildMuscle: return String(localized: "goal.buildMuscle.sub", defaultValue: "Hypertrophy-focused training")
-        case .getLean: return String(localized: "goal.getLean.sub", defaultValue: "Build muscle, lose fat")
-        case .buildStrength: return String(localized: "goal.buildStrength.sub", defaultValue: "Heavy compounds, low reps")
-        case .loseWeight: return String(localized: "goal.loseWeight.sub", defaultValue: "Fat loss with muscle preservation")
-        case .generalFitness: return String(localized: "goal.generalFitness.sub", defaultValue: "Strength + conditioning + power")
+        case .buildMuscle: return L("goal.buildMuscle.sub", defaultValue: "Hypertrophy-focused training")
+        case .getLean: return L("goal.getLean.sub", defaultValue: "Build muscle, lose fat")
+        case .buildStrength: return L("goal.buildStrength.sub", defaultValue: "Heavy compounds, low reps")
+        case .loseWeight: return L("goal.loseWeight.sub", defaultValue: "Fat loss with muscle preservation")
+        case .generalFitness: return L("goal.generalFitness.sub", defaultValue: "Strength + conditioning + power")
         }
     }
 

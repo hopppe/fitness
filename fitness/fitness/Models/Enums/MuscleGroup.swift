@@ -18,18 +18,18 @@ enum MuscleGroup: String, Codable, CaseIterable, Identifiable {
 
     var displayName: String {
         switch self {
-        case .chest: return String(localized: "muscle.chest", defaultValue: "Chest")
-        case .back: return String(localized: "muscle.back", defaultValue: "Back")
-        case .quads: return String(localized: "muscle.quads", defaultValue: "Quads")
-        case .hamstrings: return String(localized: "muscle.hamstrings", defaultValue: "Hamstrings")
-        case .glutes: return String(localized: "muscle.glutes", defaultValue: "Glutes")
-        case .shoulders: return String(localized: "muscle.shoulders", defaultValue: "Shoulders")
-        case .biceps: return String(localized: "muscle.biceps", defaultValue: "Biceps")
-        case .triceps: return String(localized: "muscle.triceps", defaultValue: "Triceps")
-        case .abs: return String(localized: "muscle.abs", defaultValue: "Abs")
-        case .calves: return String(localized: "muscle.calves", defaultValue: "Calves")
-        case .forearms: return String(localized: "muscle.forearms", defaultValue: "Forearms")
-        case .traps: return String(localized: "muscle.traps", defaultValue: "Traps")
+        case .chest: return L("muscle.chest", defaultValue: "Chest")
+        case .back: return L("muscle.back", defaultValue: "Back")
+        case .quads: return L("muscle.quads", defaultValue: "Quads")
+        case .hamstrings: return L("muscle.hamstrings", defaultValue: "Hamstrings")
+        case .glutes: return L("muscle.glutes", defaultValue: "Glutes")
+        case .shoulders: return L("muscle.shoulders", defaultValue: "Shoulders")
+        case .biceps: return L("muscle.biceps", defaultValue: "Biceps")
+        case .triceps: return L("muscle.triceps", defaultValue: "Triceps")
+        case .abs: return L("muscle.abs", defaultValue: "Abs")
+        case .calves: return L("muscle.calves", defaultValue: "Calves")
+        case .forearms: return L("muscle.forearms", defaultValue: "Forearms")
+        case .traps: return L("muscle.traps", defaultValue: "Traps")
         }
     }
 

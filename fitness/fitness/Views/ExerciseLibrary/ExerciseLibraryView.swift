@@ -4,11 +4,32 @@ struct ExerciseLibraryView: View {
     @State private var searchText = ""
     @State private var selectedMuscle: MuscleGroup?
     @State private var selectedExercise: ExerciseDefinition?
+    @State private var selectedEquipment: Equipment?
+    @State private var selectedDifficulty: Int?
+    @State private var showFilters = false
     private let db = ExerciseDatabase.shared
 
     var body: some View {
         NavigationStack {
             List {
+                // Equipment filter chips
+                Section {
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 8) {
+                            FilterChip(title: L("library.allEquipment", defaultValue: "All"), isSelected: selectedEquipment == nil) {
+                                selectedEquipment = nil
+                            }
+                            ForEach(Equipment.allCases) { equip in
+                                FilterChip(title: equip.displayName, isSelected: selectedEquipment == equip) {
+                                    selectedEquipment = (selectedEquipment == equip) ? nil : equip
+                                }
+                            }
+                        }
+                        .padding(.horizontal, 4)
+                    }
+                }
+                .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
+
                 if searchText.isEmpty && selectedMuscle == nil {
                     // Browse by muscle group
                     ForEach(MuscleGroup.allCases) { muscle in
@@ -39,9 +60,9 @@ struct ExerciseLibraryView: View {
             }
             .scrollContentBackground(.hidden)
             .themeBackground()
-            .navigationTitle("Exercises")
+            .navigationTitle(L("library.exercises", defaultValue: "Exercises"))
             .liquidGlassToolbar()
-            .searchable(text: $searchText, prompt: "Search exercises")
+            .searchable(text: $searchText, prompt: L("library.searchExercises", defaultValue: "Search exercises"))
             .toolbar {
                 if selectedMuscle != nil {
                     ToolbarItem(placement: .topBarLeading) {
@@ -50,9 +71,52 @@ struct ExerciseLibraryView: View {
                         } label: {
                             HStack {
                                 Image(systemName: "chevron.left")
-                                Text("All Muscles")
+                                Text(L("library.allMuscles", defaultValue: "All Muscles"))
                             }
                         }
+                    }
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Menu {
+                        // Equipment filter
+                        Menu(L("settings.equipment", defaultValue: "Equipment")) {
+                            Button(L("library.allEquipment", defaultValue: "All Equipment")) { selectedEquipment = nil }
+                            ForEach(Equipment.allCases) { equip in
+                                Button {
+                                    selectedEquipment = equip
+                                } label: {
+                                    if selectedEquipment == equip {
+                                        Label(equip.displayName, systemImage: "checkmark")
+                                    } else {
+                                        Text(equip.displayName)
+                                    }
+                                }
+                            }
+                        }
+                        // Difficulty filter
+                        Menu(L("library.anyDifficulty", defaultValue: "Difficulty")) {
+                            Button(L("library.anyDifficulty", defaultValue: "Any Difficulty")) { selectedDifficulty = nil }
+                            ForEach(1...5, id: \.self) { level in
+                                Button {
+                                    selectedDifficulty = level
+                                } label: {
+                                    if selectedDifficulty == level {
+                                        Label("\(level)/5", systemImage: "checkmark")
+                                    } else {
+                                        Text("\(level)/5")
+                                    }
+                                }
+                            }
+                        }
+                        if selectedEquipment != nil || selectedDifficulty != nil {
+                            Divider()
+                            Button(L("library.clearFilters", defaultValue: "Clear Filters"), role: .destructive) {
+                                selectedEquipment = nil
+                                selectedDifficulty = nil
+                            }
+                        }
+                    } label: {
+                        Image(systemName: hasActiveFilters ? "line.3.horizontal.decrease.circle.fill" : "line.3.horizontal.decrease.circle")
                     }
                 }
             }
@@ -63,14 +127,26 @@ struct ExerciseLibraryView: View {
         }
     }
 
+    private var hasActiveFilters: Bool {
+        selectedEquipment != nil || selectedDifficulty != nil
+    }
+
     private var filteredExercises: [ExerciseDefinition] {
+        var results: [ExerciseDefinition]
         if !searchText.isEmpty {
-            return db.search(query: searchText)
+            results = db.search(query: searchText)
+        } else if let muscle = selectedMuscle {
+            results = exercisesForMuscle(muscle)
+        } else {
+            results = db.exercises
         }
-        if let muscle = selectedMuscle {
-            return exercisesForMuscle(muscle)
+        if let equip = selectedEquipment {
+            results = results.filter { $0.requiredEquipment.contains(equip) }
         }
-        return db.exercises
+        if let diff = selectedDifficulty {
+            results = results.filter { $0.difficultyLevel == diff }
+        }
+        return results
     }
 
     private func exercisesForMuscle(_ muscle: MuscleGroup) -> [ExerciseDefinition] {
@@ -142,7 +218,7 @@ struct ExerciseDetailSheet: View {
 
                     // Muscles
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Muscles Targeted")
+                        Text(L("library.musclesTargeted", defaultValue: "Muscles Targeted"))
                             .font(.headline)
 
                         HStack(spacing: 8) {
@@ -158,7 +234,7 @@ struct ExerciseDetailSheet: View {
 
                         if !exercise.secondaryMuscles.isEmpty {
                             HStack(spacing: 8) {
-                                Text("Secondary:")
+                                Text(L("library.secondary", defaultValue: "Secondary:"))
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
                                 ForEach(exercise.secondaryMuscles) { muscle in
@@ -172,7 +248,7 @@ struct ExerciseDetailSheet: View {
 
                     // Equipment
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Equipment")
+                        Text(L("settings.equipment", defaultValue: "Equipment"))
                             .font(.headline)
 
                         HStack(spacing: 8) {
@@ -190,7 +266,7 @@ struct ExerciseDetailSheet: View {
                     // Instructions
                     if !exercise.instructions.isEmpty {
                         VStack(alignment: .leading, spacing: 8) {
-                            Text("How to Perform")
+                            Text(L("library.howToPerform", defaultValue: "How to Perform"))
                                 .font(.headline)
                             Text(exercise.instructions)
                                 .font(.subheadline)
@@ -201,7 +277,7 @@ struct ExerciseDetailSheet: View {
                     // Common mistakes
                     if !exercise.commonMistakes.isEmpty {
                         VStack(alignment: .leading, spacing: 8) {
-                            Text("Common Mistakes")
+                            Text(L("library.commonMistakes", defaultValue: "Common Mistakes"))
                                 .font(.headline)
                             Text(exercise.commonMistakes)
                                 .font(.subheadline)
@@ -217,7 +293,7 @@ struct ExerciseDetailSheet: View {
                             VStack(spacing: 8) {
                                 Image(systemName: "play.circle.fill")
                                     .font(.largeTitle)
-                                Text("Video Coming Soon")
+                                Text(L("library.videoComingSoon", defaultValue: "Video Coming Soon"))
                                     .font(.caption)
                             }
                             .foregroundStyle(.secondary)
@@ -227,7 +303,7 @@ struct ExerciseDetailSheet: View {
             }
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Done") { dismiss() }
+                    Button(L("library.done", defaultValue: "Done")) { dismiss() }
                 }
             }
         }

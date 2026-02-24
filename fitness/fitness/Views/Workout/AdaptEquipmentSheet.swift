@@ -22,7 +22,7 @@ struct AdaptEquipmentSheet: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 20) {
-                Text("Exercises will be swapped to match your available equipment")
+                Text(L("adapt.subtitle", defaultValue: "Exercises will be swapped to match your available equipment"))
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
@@ -53,7 +53,7 @@ struct AdaptEquipmentSheet: View {
                     )
                     dismiss()
                 } label: {
-                    Text("Start Adapted Workout")
+                    Text(L("adapt.startAdapted", defaultValue: "Start Adapted Workout"))
                         .font(.headline)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 14)
@@ -64,11 +64,11 @@ struct AdaptEquipmentSheet: View {
                 .padding(.bottom)
             }
             .padding(.top)
-            .navigationTitle("Adapt Equipment")
+            .navigationTitle(L("adapt.title", defaultValue: "Adapt Equipment"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }
+                    Button(L("common.cancel", defaultValue: "Cancel")) { dismiss() }
                 }
             }
         }

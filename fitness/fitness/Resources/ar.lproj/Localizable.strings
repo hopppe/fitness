@@ -1,0 +1,334 @@
+/* Onboarding */
+"onboarding.language" = "اللغة";
+"onboarding.experience" = "الخبرة";
+"onboarding.goal" = "هدفك";
+"onboarding.equipment" = "المعدات";
+"onboarding.schedule" = "الجدول";
+"onboarding.strength" = "قوتك";
+"onboarding.goals" = "أهدافك";
+"onboarding.generating" = "جاري بناء خطتك";
+"onboarding.welcome" = "أنت جاهز";
+"onboarding.complete" = "جاهز!";
+"onboarding.back" = "رجوع";
+"onboarding.next" = "التالي";
+"onboarding.generatePlan" = "إنشاء الخطة";
+"onboarding.trainingDays" = "أيام التدريب في الأسبوع";
+"onboarding.sessionDuration" = "مدة الحصة";
+"onboarding.enterMaxes" = "أدخل أقصى أوزانك المعروفة أو المقدّرة";
+"onboarding.skipMaxes" = "تخطّ ما لا تعرفه — سنقدّره من تمريناتك";
+"onboarding.estimatedFromBench" = "مقدّر من البنش بريس:";
+"onboarding.setTargets" = "حدد أهدافاً لتتبع تقدمك";
+"onboarding.allOptional" = "جميع الحقول اختيارية — يمكنك تغييرها لاحقاً من الإعدادات";
+"onboarding.buildingPlan" = "جاري بناء خطتك المخصصة...";
+"onboarding.analyzingGoal" = "تحليل هدفك";
+"onboarding.selectingExercises" = "اختيار التمارين لمعداتك";
+"onboarding.optimizingSets" = "تحسين المجموعات والتكرارات من الأبحاث";
+"onboarding.planReady" = "خطتك جاهزة";
+"onboarding.planSubtitle" = "مبنية على أبحاث علمية محكّمة لتناسب أهدافك";
+"onboarding.yourWeek" = "أسبوعك";
+"onboarding.howItWorks" = "كيف يعمل";
+"onboarding.letsGo" = "يلا نبدأ";
+"onboarding.rest" = "راحة";
+
+/* Home Greetings */
+"home.greeting.morning" = "صباح الخير";
+"home.greeting.afternoon" = "مساء الخير";
+"home.greeting.evening" = "مساء الخير";
+
+/* Tabs */
+"tab.home" = "الرئيسية";
+"tab.calendar" = "التقويم";
+"tab.progress" = "التقدم";
+"tab.settings" = "الإعدادات";
+
+/* Home */
+"home.todaysWorkout" = "تمرين اليوم";
+"home.exercises" = "تمارين";
+"home.noGym" = "بدون جيم؟ عدّل التمرين";
+"home.thisWeek" = "هذا الأسبوع";
+"home.workouts" = "تمرينات";
+"home.currentPlan" = "الخطة الحالية";
+"home.details" = "التفاصيل";
+"home.deloadWeek" = "أسبوع راحة — استرجع وارجع أقوى";
+"home.readyToTrain" = "جاهز للتمرين؟";
+
+/* Fitness Goals */
+"goal.buildMuscle" = "بناء العضلات";
+"goal.getLean" = "جسم مشدود";
+"goal.buildStrength" = "بناء القوة";
+"goal.loseWeight" = "خسارة الوزن";
+"goal.generalFitness" = "لياقة عامة";
+"goal.buildMuscle.sub" = "تدريب تضخيم";
+"goal.getLean.sub" = "بناء عضل وحرق دهون";
+"goal.buildStrength.sub" = "تمارين مركبة ثقيلة، تكرارات قليلة";
+"goal.loseWeight.sub" = "حرق دهون مع الحفاظ على العضل";
+"goal.generalFitness.sub" = "قوة + لياقة + طاقة";
+
+/* Experience Levels */
+"experience.beginner" = "مبتدئ تماماً";
+"experience.some" = "بعض الخبرة";
+"experience.intermediate" = "متوسط";
+"experience.advanced" = "متقدم";
+"experience.beginner.sub" = "جديد على التمرين أو أقل من ٣ أشهر";
+"experience.some.sub" = "٣-١٢ شهر من التدريب المنتظم";
+"experience.intermediate.sub" = "١-٣ سنوات من التدريب المنظم";
+"experience.advanced.sub" = "٣+ سنوات مع برمجة دورية";
+
+/* Equipment Tiers */
+"equipment.fullGym" = "جيم كامل";
+"equipment.homeGym" = "جيم منزلي";
+"equipment.minimal" = "معدات بسيطة";
+"equipment.bodyweight" = "وزن الجسم فقط";
+"equipment.fullGym.sub" = "بار، دمبل، كيبل، أجهزة";
+"equipment.homeGym.sub" = "دمبل، بنش، بار عقلة";
+"equipment.minimal.sub" = "أحبال مقاومة، وزن الجسم";
+"equipment.bodyweight.sub" = "بدون معدات";
+
+/* Equipment Items */
+"equip.barbell" = "بار";
+"equip.dumbbells" = "دمبل";
+"equip.cables" = "كيبل";
+"equip.machines" = "أجهزة";
+"equip.bench" = "بنش";
+"equip.pullUpBar" = "بار عقلة";
+"equip.bands" = "أحبال مقاومة";
+"equip.bodyweight" = "وزن الجسم";
+"equip.kettlebell" = "كيتل بيل";
+"equip.dipStation" = "جهاز ديبس";
+
+/* Muscle Groups */
+"muscle.chest" = "صدر";
+"muscle.back" = "ظهر";
+"muscle.quads" = "فخذ أمامي";
+"muscle.hamstrings" = "فخذ خلفي";
+"muscle.glutes" = "أرداف";
+"muscle.shoulders" = "أكتاف";
+"muscle.biceps" = "باي";
+"muscle.triceps" = "تراي";
+"muscle.abs" = "بطن";
+"muscle.calves" = "سمانة";
+"muscle.forearms" = "ساعد";
+"muscle.traps" = "ترابيس";
+
+/* Workout */
+"workout.rest" = "راحة";
+"workout.skip" = "تخطي";
+"workout.upNext" = "القادم";
+"workout.completed" = "مكتمل";
+"workout.completeWorkout" = "إنهاء التمرين";
+"workout.end" = "إنهاء";
+"workout.complete" = "مكتمل %@%%";
+"workout.set" = "مجموعة";
+"workout.weight" = "الوزن";
+"workout.reps" = "تكرارات";
+"workout.max" = "أقصى";
+"workout.amrap" = "أكبر عدد ممكن";
+"workout.amrapHint" = "آخر مجموعة — أعط كل ما عندك! أدخل عدد التكرارات الفعلي.";
+"workout.addSet" = "إضافة مجموعة";
+"workout.swapExercise" = "تبديل التمرين";
+"workout.skipExercise" = "تخطي التمرين";
+"workout.deloadTitle" = "يُنصح بأسبوع راحة";
+"workout.deloadMessage" = "تواجه صعوبة في: %@. خذ أسبوع راحة للتعافي والعودة أقوى.";
+"workout.done" = "تم";
+"workout.workoutComplete" = "التمرين\nمكتمل";
+"workout.continue" = "استمرار";
+"workout.duration" = "المدة";
+"workout.totalSets" = "إجمالي المجموعات";
+"workout.volume" = "الحجم";
+"workout.ss" = "SS";
+"workout.lastTime" = "آخر مرة:";
+"workout.title" = "التمرين";
+"workout.exercise" = "تمرين";
+"workout.week" = "الأسبوع";
+"workout.of" = "من";
+"workout.amrapFull" = "أكبر عدد ممكن من التكرارات";
+"workout.logAmrapSet" = "تسجيل مجموعة AMRAP";
+"workout.doneWithSet" = "انتهيت من المجموعة";
+
+/* Progress */
+"progress.title" = "التقدم";
+"progress.workouts" = "التمرينات";
+"progress.thisWeek" = "هذا الأسبوع";
+"progress.streak" = "التتابع";
+"progress.days" = "أيام";
+"progress.latestWeight" = "آخر وزن";
+"progress.bodyWeight" = "وزن الجسم";
+"progress.goal" = "الهدف";
+"progress.notEnoughData" = "بيانات غير كافية";
+"progress.logWeighIns" = "سجّل وزنين على الأقل لرؤية الاتجاه";
+"progress.workoutVolume" = "حجم التمرين";
+"progress.noWorkoutData" = "لا توجد بيانات تمرين";
+"progress.completeForVolume" = "أكمل تمرينات لرؤية اتجاه الحجم";
+"progress.recentWorkouts" = "التمرينات الأخيرة";
+"progress.noWorkoutsYet" = "لا توجد تمرينات بعد";
+"progress.startFirst" = "ابدأ أول تمرين لتتبع التقدم";
+"progress.estimated1RM" = "أقصى وزن مقدّر";
+"progress.noStrengthData" = "لا توجد بيانات قوة";
+"progress.completeForMaxes" = "أكمل تمرينات لرؤية الأوزان القصوى المقدرة";
+"progress.cardioFitness" = "لياقة القلب";
+"progress.logRun" = "تسجيل جري";
+"progress.noCardioData" = "لا توجد بيانات لياقة";
+"progress.logRunForVO2" = "سجّل جري لتقدير VO2max";
+"progress.1rmProgress" = "تقدم الأوزان القصوى";
+"progress.benchGoal" = "هدف البنش";
+"progress.squatGoal" = "هدف السكوات";
+"progress.deadliftGoal" = "هدف الديدلفت";
+"progress.logMoreWorkouts" = "سجّل تمرينات أكثر لرؤية اتجاهات القوة";
+"progress.exerciseProgress" = "تقدم التمارين";
+"progress.completeForExercise" = "أكمل تمرينات لرؤية تقدم التمارين";
+"progress.notEnoughForChart" = "بيانات غير كافية للرسم البياني";
+"progress.muscleVolume" = "حجم العضلات (هذا الأسبوع)";
+"progress.noVolumeData" = "لا توجد بيانات حجم";
+"progress.completeForMuscle" = "أكمل تمرينات هذا الأسبوع لتتبع حجم العضلات";
+"progress.sets" = "مجموعات";
+"progress.mev" = "أدنى حجم فعّال";
+"progress.overMRV" = "تجاوز الحد الأقصى";
+"progress.logWeight" = "تسجيل الوزن";
+"progress.save" = "حفظ";
+"progress.cancel" = "إلغاء";
+"progress.range" = "المدى";
+"progress.bench" = "بنش";
+"progress.squat" = "سكوات";
+"progress.deadlift" = "ديدلفت";
+
+/* Settings */
+"settings.title" = "الإعدادات";
+"settings.profile" = "الملف الشخصي";
+"settings.experience" = "الخبرة";
+"settings.goal" = "الهدف";
+"settings.equipment" = "المعدات";
+"settings.theme" = "المظهر";
+"settings.notifications" = "الإشعارات";
+"settings.workoutReminders" = "تذكيرات التمرين";
+"settings.remindersFooter" = "تنبيه قبل التمرينات المجدولة.";
+"settings.reminderTime" = "وقت التذكير";
+"settings.preferences" = "التفضيلات";
+"settings.language" = "اللغة";
+"settings.strengthMaxes" = "أقصى الأوزان";
+"settings.benchPress" = "بنش بريس";
+"settings.squat" = "سكوات";
+"settings.deadlift" = "ديدلفت";
+"settings.bodyweight" = "وزن الجسم";
+"settings.maxesFooter" = "أدخل أقصى وزن لتكرار واحد بالـ%@. تُستخدم لتحديد أوزان التمرين.";
+"settings.goals" = "الأهداف";
+"settings.goalBodyweight" = "هدف وزن الجسم";
+"settings.goalBench" = "هدف البنش بريس";
+"settings.goalSquat" = "هدف السكوات";
+"settings.goalDeadlift" = "هدف الديدلفت";
+"settings.goalsFooter" = "حدد قيم مستهدفة لرؤية خطوط الأهداف في الرسوم البيانية. امسح الحقل لإزالة الهدف.";
+"settings.units" = "الوحدات والتفضيلات";
+"settings.useMetric" = "استخدام النظام المتري (كجم)";
+"settings.restTimerSound" = "صوت مؤقت الراحة";
+"settings.science" = "العلم والمصادر";
+"settings.researchSources" = "المصادر البحثية";
+"settings.about" = "حول التطبيق";
+"settings.version" = "الإصدار";
+"settings.generateNewPlan" = "إنشاء خطة جديدة";
+"settings.generatePlanFooter" = "سيستبدل خطتك الحالية بخطة جديدة بناءً على إعداداتك المحدّثة.";
+
+/* Exercise Library */
+"library.exercises" = "التمارين";
+"library.allMuscles" = "كل العضلات";
+"library.allEquipment" = "كل المعدات";
+"library.anyDifficulty" = "أي صعوبة";
+"library.clearFilters" = "مسح الفلاتر";
+"library.searchExercises" = "البحث في التمارين";
+"library.musclesTargeted" = "العضلات المستهدفة";
+"library.secondary" = "ثانوي:";
+"library.howToPerform" = "طريقة الأداء";
+"library.commonMistakes" = "أخطاء شائعة";
+"library.videoComingSoon" = "الفيديو قريباً";
+"library.done" = "تم";
+
+/* Plans */
+"plans.trainingDays" = "أيام التدريب";
+"plans.whyThisWorks" = "لماذا تعمل هذه الخطة";
+"plans.current" = "الحالي";
+"plans.alternatives" = "البدائل";
+"plans.noAlternatives" = "لا توجد تمارين أخرى تناسب هذا النمط مع معداتك";
+"plans.addToDay" = "إضافة إلى يوم التدريب";
+"plans.daysPerWeek" = "أيام/أسبوع";
+"plans.cycle" = "الدورة";
+"plans.edit" = "تعديل";
+"plans.start" = "ابدأ";
+"plans.addExercise" = "إضافة تمرين";
+
+/* Calendar */
+"calendar.title" = "التقويم";
+"calendar.upcoming" = "القادم";
+"calendar.today" = "اليوم";
+"calendar.weekView" = "عرض الأسبوع";
+"calendar.noWorkout" = "لا يوجد تمرين مجدول";
+"calendar.assignWorkout" = "حدد تمريناً:";
+"calendar.createPlanFirst" = "أنشئ خطة أولاً لجدولة التمرينات.";
+"calendar.startWorkout" = "ابدأ التمرين";
+"calendar.removeFromSchedule" = "إزالة من الجدول";
+
+/* Cardio */
+"cardio.activity" = "النشاط";
+"cardio.distance" = "المسافة";
+"cardio.km" = "كم";
+"cardio.duration" = "المدة";
+"cardio.heartRate" = "معدل النبض (اختياري)";
+"cardio.averageHR" = "متوسط النبض";
+"cardio.bpm" = "نبضة/دقيقة";
+"cardio.notes" = "ملاحظات";
+"cardio.cooperTest" = "اجرِ بأقصى سرعة لمدة ١٢ دقيقة بالضبط. أدخل المسافة الإجمالية أعلاه. سيتم حساب VO2max تلقائياً باستخدام اختبار كوبر.";
+"cardio.logRun" = "تسجيل جري";
+"cardio.cancel" = "إلغاء";
+"cardio.save" = "حفظ";
+
+/* Adapt Equipment */
+"adapt.title" = "تكييف المعدات";
+"adapt.subtitle" = "سيتم تبديل التمارين لتناسب معداتك المتاحة";
+"adapt.startAdapted" = "ابدأ تمريناً معدّلاً";
+
+/* Onboarding Welcome Tips */
+"tip.startWorkout" = "ابدأ التمرين";
+"tip.startWorkoutDetail" = "اضغط على بطاقة البداية السريعة في الصفحة الرئيسية لبدء حصة اليوم";
+"tip.trackProgress" = "تتبع التقدم";
+"tip.trackProgressDetail" = "يتم تتبع أقصى وزن مقدّر والحجم ووزن الجسم تلقائياً";
+"tip.autoProgression" = "تقدم تلقائي";
+"tip.autoProgressionDetail" = "حقق التكرارات المستهدفة ودرجة الجهد، والتطبيق يزيد الوزن تلقائياً";
+"tip.deloadWeeks" = "أسابيع الراحة";
+"tip.deloadWeeksDetail" = "كل بضعة أسابيع، ينخفض الحجم تلقائياً للتعافي والنمو";
+
+/* Strength Inputs */
+"strength.bodyweight" = "وزن الجسم";
+"strength.benchPress" = "بنش بريس";
+"strength.squat" = "سكوات";
+"strength.deadlift" = "ديدلفت";
+"strength.1rmHint" = "أقصى وزن لتكرار واحد أو أفضل تقدير";
+
+/* Common */
+"common.exercises" = "تمارين";
+"common.sets" = "مجموعات";
+"common.done" = "تم";
+"common.cancel" = "إلغاء";
+"common.save" = "حفظ";
+"common.ok" = "حسناً";
+
+/* Exercise Info */
+"exerciseInfo.mediaComingSoon" = "الرسوم والفيديو قريباً";
+"exerciseInfo.musclesWorked" = "العضلات المستهدفة";
+
+/* Exercise Swap */
+"swap.noAlternatives" = "لا توجد بدائل";
+"swap.difficulty" = "الصعوبة";
+
+/* Add Exercise */
+"addExercise.sets" = "مجموعات";
+"addExercise.minReps" = "أقل تكرارات";
+"addExercise.maxReps" = "أكثر تكرارات";
+"addExercise.configure" = "إعداد";
+
+/* Exercise Progress Detail */
+"exerciseProgress.bestSets" = "أفضل المجموعات";
+"exerciseProgress.noData" = "لا توجد بيانات بعد";
+"exerciseProgress.completeToSee" = "أكمل تمارين مع";
+"exerciseProgress.toSeeProgress" = "لرؤية التقدم";
+
+/* Cardio Extra */
+"cardio.type" = "النوع";
+"cardio.distanceAndDuration" = "المسافة والمدة";
+"cardio.howDidItFeel" = "كيف كان شعورك؟";

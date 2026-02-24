@@ -53,7 +53,7 @@ struct ActiveWorkoutView: View {
             }
             .scrollContentBackground(.hidden)
             .themeBackground()
-            .navigationTitle(viewModel.activeSession?.trainingDayLabel ?? "Workout")
+            .navigationTitle(viewModel.activeSession?.trainingDayLabel ?? L("workout.title", defaultValue: "Workout"))
             .navigationBarTitleDisplayMode(.inline)
             .liquidGlassToolbar()
             .toolbar {
@@ -61,7 +61,7 @@ struct ActiveWorkoutView: View {
                     Button {
                         viewModel.completeWorkout(plan: plan, user: user, context: modelContext)
                     } label: {
-                        Text("End")
+                        Text(L("workout.end", defaultValue: "End"))
                             .foregroundStyle(.red)
                     }
                 }
@@ -74,6 +74,11 @@ struct ActiveWorkoutView: View {
                 }
                 .transition(.opacity)
             }
+        }
+        .alert(L("workout.deloadTitle", defaultValue: "Deload Suggested"), isPresented: $viewModel.showDeloadSuggestion) {
+            Button(L("common.ok", defaultValue: "OK"), role: .cancel) {}
+        } message: {
+            Text(L("workout.deloadMessage", defaultValue: "You've been struggling on: \(viewModel.deloadExerciseNames.joined(separator: ", ")). Consider a deload week to recover and come back stronger."))
         }
         .sheet(isPresented: $viewModel.showExerciseInfo) {
             if let template = viewModel.activeExerciseTemplate {
@@ -90,12 +95,17 @@ struct ActiveWorkoutView: View {
                 .tint(ThemeManager.shared.currentAccent)
 
             HStack {
-                Text("\(Int(viewModel.totalProgress * 100))% Complete")
+                Text("\(Int(viewModel.totalProgress * 100))% \(L("workout.complete", defaultValue: "Complete"))")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 Spacer()
+                if !viewModel.exerciseCountText.isEmpty {
+                    Text("\(L("workout.exercise", defaultValue: "Exercise")) \(viewModel.exerciseCountText)")
+                        .font(.caption.weight(.medium))
+                        .foregroundStyle(ThemeManager.shared.currentAccent)
+                }
                 if let session = viewModel.activeSession {
-                    Text("Week \(session.weekNumber)")
+                    Text("\(L("workout.week", defaultValue: "Week")) \(session.weekNumber)")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -106,7 +116,7 @@ struct ActiveWorkoutView: View {
 
     private var restTimerCard: some View {
         VStack(spacing: 12) {
-            Text("Rest")
+            Text(L("workout.rest", defaultValue: "Rest"))
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
 
@@ -116,12 +126,12 @@ struct ActiveWorkoutView: View {
                 .foregroundStyle(ThemeManager.shared.currentAccent)
 
             if #available(iOS 26.0, *) {
-                Button("Skip") {
+                Button(L("workout.skip", defaultValue: "Skip")) {
                     viewModel.skipRestTimer()
                 }
                 .buttonStyle(.glass)
             } else {
-                Button("Skip") {
+                Button(L("workout.skip", defaultValue: "Skip")) {
                     viewModel.skipRestTimer()
                 }
                 .font(.subheadline.weight(.medium))
@@ -150,7 +160,7 @@ struct ActiveWorkoutView: View {
     @ViewBuilder
     private var upcomingSection: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Up Next")
+            Text(L("workout.upNext", defaultValue: "Up Next"))
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(.secondary)
                 .padding(.horizontal)
@@ -164,38 +174,58 @@ struct ActiveWorkoutView: View {
         if #available(iOS 26.0, *) {
             GlassEffectContainer(spacing: 12) {
                 ForEach(viewModel.upcomingExercises) { exercise in
-                    Button {
-                        viewModel.jumpToExercise(exercise, context: modelContext)
-                    } label: {
-                        CollapsedExerciseRow(
-                            exerciseLog: exercise,
-                            glassNamespace: glassNamespace,
-                            style: .upcoming
-                        )
-                    }
-                    .buttonStyle(.plain)
+                    upcomingExerciseRow(exercise)
                 }
+                .onMove(perform: moveExercises)
             }
         } else {
             ForEach(viewModel.upcomingExercises) { exercise in
-                Button {
-                    viewModel.jumpToExercise(exercise, context: modelContext)
-                } label: {
-                    CollapsedExerciseRow(
-                        exerciseLog: exercise,
-                        glassNamespace: glassNamespace,
-                        style: .upcoming
-                    )
+                upcomingExerciseRow(exercise)
+            }
+            .onMove(perform: moveExercises)
+        }
+    }
+
+    private func upcomingExerciseRow(_ exercise: ExerciseLog) -> some View {
+        Button {
+            viewModel.jumpToExercise(exercise, context: modelContext)
+        } label: {
+            HStack(spacing: 8) {
+                // Superset badge
+                if exercise.supersetGroupId != nil {
+                    Text(L("workout.ss", defaultValue: "SS"))
+                        .font(.caption2.bold())
+                        .padding(.horizontal, 4)
+                        .padding(.vertical, 2)
+                        .background(ThemeManager.shared.currentAccent.opacity(0.2))
+                        .foregroundStyle(ThemeManager.shared.currentAccent)
+                        .clipShape(RoundedRectangle(cornerRadius: 4))
                 }
-                .buttonStyle(.plain)
+
+                CollapsedExerciseRow(
+                    exerciseLog: exercise,
+                    glassNamespace: glassNamespace,
+                    style: .upcoming
+                )
             }
         }
+        .buttonStyle(.plain)
+    }
+
+    private func moveExercises(from source: IndexSet, to destination: Int) {
+        var upcoming = viewModel.upcomingExercises
+        upcoming.move(fromOffsets: source, toOffset: destination)
+        for (i, log) in upcoming.enumerated() {
+            // Offset past completed + active exercises
+            log.orderIndex = (viewModel.completedExercises.count + 1) + i
+        }
+        try? modelContext.save()
     }
 
     @ViewBuilder
     private var completedSection: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Completed")
+            Text(L("workout.completed", defaultValue: "Completed"))
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(.secondary)
                 .padding(.horizontal)
@@ -231,7 +261,7 @@ struct ActiveWorkoutView: View {
         Button {
             viewModel.completeWorkout(plan: plan, user: user, context: modelContext)
         } label: {
-            Label("Complete Workout", systemImage: "checkmark.circle.fill")
+            Label(L("workout.completeWorkout", defaultValue: "Complete Workout"), systemImage: "checkmark.circle.fill")
                 .font(.headline)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 14)

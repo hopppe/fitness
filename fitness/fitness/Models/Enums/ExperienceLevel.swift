@@ -10,19 +10,19 @@ enum ExperienceLevel: String, Codable, CaseIterable, Identifiable {
 
     var displayName: String {
         switch self {
-        case .completeBeginner: return String(localized: "experience.beginner", defaultValue: "Complete Beginner")
-        case .someExperience: return String(localized: "experience.some", defaultValue: "Some Experience")
-        case .intermediate: return String(localized: "experience.intermediate", defaultValue: "Intermediate")
-        case .advanced: return String(localized: "experience.advanced", defaultValue: "Advanced")
+        case .completeBeginner: return L("experience.beginner", defaultValue: "Complete Beginner")
+        case .someExperience: return L("experience.some", defaultValue: "Some Experience")
+        case .intermediate: return L("experience.intermediate", defaultValue: "Intermediate")
+        case .advanced: return L("experience.advanced", defaultValue: "Advanced")
         }
     }
 
     var subtitle: String {
         switch self {
-        case .completeBeginner: return String(localized: "experience.beginner.sub", defaultValue: "New to lifting or less than 3 months")
-        case .someExperience: return String(localized: "experience.some.sub", defaultValue: "3-12 months of consistent training")
-        case .intermediate: return String(localized: "experience.intermediate.sub", defaultValue: "1-3 years of structured training")
-        case .advanced: return String(localized: "experience.advanced.sub", defaultValue: "3+ years with periodized programming")
+        case .completeBeginner: return L("experience.beginner.sub", defaultValue: "New to lifting or less than 3 months")
+        case .someExperience: return L("experience.some.sub", defaultValue: "3-12 months of consistent training")
+        case .intermediate: return L("experience.intermediate.sub", defaultValue: "1-3 years of structured training")
+        case .advanced: return L("experience.advanced.sub", defaultValue: "3+ years with periodized programming")
         }
     }
 

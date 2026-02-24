@@ -56,20 +56,20 @@ struct HomeView: View {
     private var greetingText: String {
         let hour = Calendar.current.component(.hour, from: Date())
         switch hour {
-        case 5..<12: return String(localized: "home.greeting.morning", defaultValue: "Good Morning")
-        case 12..<17: return String(localized: "home.greeting.afternoon", defaultValue: "Good Afternoon")
-        default: return String(localized: "home.greeting.evening", defaultValue: "Good Evening")
+        case 5..<12: return L("home.greeting.morning", defaultValue: "Good Morning")
+        case 12..<17: return L("home.greeting.afternoon", defaultValue: "Good Afternoon")
+        default: return L("home.greeting.evening", defaultValue: "Good Evening")
         }
     }
 
     private var motivationText: String {
         if let plan = user.activePlan {
             if plan.isDeloadWeek {
-                return "Deload week — recover and come back stronger"
+                return L("home.deloadWeek", defaultValue: "Deload week — recover and come back stronger")
             }
             return "Week \(plan.currentWeek) of \(plan.mesocycleLengthWeeks) — let's go"
         }
-        return "Ready to train?"
+        return L("home.readyToTrain", defaultValue: "Ready to train?")
     }
 
     private var todaysScheduledWorkout: ScheduledWorkout? {
@@ -86,13 +86,13 @@ struct HomeView: View {
                 } label: {
                     HStack {
                         VStack(alignment: .leading, spacing: 4) {
-                            Text("Today's Workout")
+                            Text(L("home.todaysWorkout", defaultValue: "Today's Workout"))
                                 .font(AppFont.cardLabel)
                                 .foregroundStyle(.white.opacity(0.8))
                             Text(today.label.displayName)
                                 .font(.title2.bold())
                                 .foregroundStyle(.white)
-                            Text("\(today.exercises.count) exercises")
+                            Text("\(today.exercises.count) \(L("home.exercises", defaultValue: "exercises"))")
                                 .font(AppFont.unit)
                                 .foregroundStyle(.white.opacity(0.7))
                         }
@@ -123,7 +123,7 @@ struct HomeView: View {
                 Button {
                     workoutViewModel.showEquipmentPicker = true
                 } label: {
-                    Label("No gym? Adapt workout", systemImage: "arrow.triangle.swap")
+                    Label(L("home.noGym", defaultValue: "No gym? Adapt workout"), systemImage: "arrow.triangle.swap")
                         .font(.subheadline.weight(.medium))
                         .foregroundStyle(ThemeManager.shared.currentAccent)
                 }
@@ -144,7 +144,7 @@ struct HomeView: View {
 
     private var weeklyOverview: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("THIS WEEK")
+            Text(L("home.thisWeek", defaultValue: "THIS WEEK"))
                 .sectionHeaderStyle()
                 .padding(.horizontal)
 
@@ -154,7 +154,7 @@ struct HomeView: View {
 
             weekDayCirclesView(startOfWeek: startOfWeek)
 
-            Text("\(sessionsThisWeek)/\(target) workouts")
+            Text("\(sessionsThisWeek)/\(target) \(L("home.workouts", defaultValue: "workouts"))")
                 .font(AppFont.unit)
                 .foregroundStyle(.secondary)
                 .padding(.horizontal)
@@ -263,13 +263,13 @@ struct HomeView: View {
     private func planSummaryCard(plan: WorkoutPlan) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Text("CURRENT PLAN")
+                Text(L("home.currentPlan", defaultValue: "CURRENT PLAN"))
                     .sectionHeaderStyle()
                 Spacer()
                 NavigationLink {
                     PlanDetailView(plan: plan, user: user, workoutViewModel: workoutViewModel)
                 } label: {
-                    Text("Details")
+                    Text(L("home.details", defaultValue: "Details"))
                         .font(.caption.weight(.medium))
                         .foregroundStyle(ThemeManager.shared.currentAccent)
                 }

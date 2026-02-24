@@ -7,6 +7,9 @@ struct PlanDetailView: View {
     let user: UserProfile
     @Bindable var workoutViewModel: WorkoutViewModel
     @State private var showScienceNote = false
+    @State private var swapExercise: PlannedExercise?
+    @State private var editingDay: TrainingDay?
+    @State private var addExerciseDay: TrainingDay?
 
     var body: some View {
         NavigationStack {
@@ -33,6 +36,24 @@ struct PlanDetailView: View {
             .navigationTitle(plan.name)
             .navigationBarTitleDisplayMode(.inline)
             .liquidGlassToolbar()
+            .sheet(item: $swapExercise) { exercise in
+                ExerciseSwapSheet(
+                    exercise: exercise,
+                    equipment: user.equipmentTier.availableEquipment
+                ) { replacement in
+                    exercise.exerciseName = replacement.name
+                    exercise.exerciseTemplateId = UUID()
+                    try? modelContext.save()
+                }
+                .liquidGlassSheet()
+            }
+            .sheet(item: $addExerciseDay) { day in
+                AddExerciseToPlanSheet(
+                    trainingDay: day,
+                    equipment: user.equipmentTier.availableEquipment
+                )
+                .liquidGlassSheet()
+            }
         }
     }
 
@@ -40,13 +61,13 @@ struct PlanDetailView: View {
         VStack(spacing: 12) {
             HStack(spacing: 16) {
                 LargeStatCard(
-                    title: "Days/Week",
+                    title: L("plans.daysPerWeek", defaultValue: "Days/Week"),
                     value: "\(plan.daysPerWeek)",
                     subtitle: plan.splitType.displayName,
                     icon: "calendar"
                 )
                 LargeStatCard(
-                    title: "Cycle",
+                    title: L("plans.cycle", defaultValue: "Cycle"),
                     value: "\(plan.mesocycleLengthWeeks)wk",
                     subtitle: plan.periodization.displayName,
                     icon: "arrow.triangle.2.circlepath"
@@ -93,7 +114,7 @@ struct PlanDetailView: View {
 
     private var trainingDaysSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Training Days")
+            Text(L("plans.trainingDays", defaultValue: "Training Days"))
                 .font(.headline)
                 .padding(.horizontal)
 
@@ -103,7 +124,13 @@ struct PlanDetailView: View {
         }
     }
 
+    private func isEditingDay(_ day: TrainingDay) -> Bool {
+        editingDay?.id == day.id
+    }
+
+    @ViewBuilder
     private func trainingDayCard(_ day: TrainingDay) -> some View {
+        let isEditing = isEditingDay(day)
         VStack(alignment: .leading, spacing: 8) {
             HStack {
                 Text(day.label.displayName)
@@ -120,11 +147,19 @@ struct PlanDetailView: View {
 
                 Spacer()
 
+                Button {
+                    withAnimation { editingDay = isEditing ? nil : day }
+                } label: {
+                    Text(isEditing ? L("common.done", defaultValue: "Done") : L("plans.edit", defaultValue: "Edit"))
+                        .font(.caption.weight(.medium))
+                        .foregroundStyle(ThemeManager.shared.currentAccent)
+                }
+
                 if #available(iOS 26.0, *) {
                     Button {
                         workoutViewModel.startWorkout(from: day, plan: plan, context: modelContext)
                     } label: {
-                        Label("Start", systemImage: "play.fill")
+                        Label(L("plans.start", defaultValue: "Start"), systemImage: "play.fill")
                             .font(.caption.weight(.semibold))
                     }
                     .buttonStyle(.glass)
@@ -132,7 +167,7 @@ struct PlanDetailView: View {
                     Button {
                         workoutViewModel.startWorkout(from: day, plan: plan, context: modelContext)
                     } label: {
-                        Label("Start", systemImage: "play.fill")
+                        Label(L("plans.start", defaultValue: "Start"), systemImage: "play.fill")
                             .font(.caption.weight(.semibold))
                             .padding(.horizontal, 12)
                             .padding(.vertical, 6)
@@ -145,14 +180,51 @@ struct PlanDetailView: View {
 
             ForEach(day.sortedExercises) { exercise in
                 HStack {
-                    Text(exercise.exerciseName)
-                        .font(.subheadline)
-                    Spacer()
-                    Text("\(exercise.targetSets) × \(exercise.targetRepRange)")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+                    if isEditing {
+                        Image(systemName: "line.3.horizontal")
+                            .foregroundStyle(.secondary)
+                            .font(.caption)
+                    }
+
+                    Button {
+                        swapExercise = exercise
+                    } label: {
+                        HStack {
+                            Text(exercise.exerciseName)
+                                .font(.subheadline)
+                                .foregroundStyle(.primary)
+                            Spacer()
+                            Text("\(exercise.targetSets) × \(exercise.targetRepRange)")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                            Image(systemName: "arrow.triangle.swap")
+                                .font(.caption2)
+                                .foregroundStyle(.tertiary)
+                        }
+                    }
+
+                    if isEditing {
+                        Button(role: .destructive) {
+                            deleteExercise(exercise, from: day)
+                        } label: {
+                            Image(systemName: "minus.circle.fill")
+                                .foregroundStyle(.red)
+                                .font(.caption)
+                        }
+                    }
                 }
                 .padding(.leading, 4)
+            }
+
+            if isEditing {
+                Button {
+                    addExerciseDay = day
+                } label: {
+                    Label(L("plans.addExercise", defaultValue: "Add Exercise"), systemImage: "plus.circle")
+                        .font(.caption.weight(.medium))
+                        .foregroundStyle(ThemeManager.shared.currentAccent)
+                }
+                .padding(.top, 4)
             }
         }
         .padding(16)
@@ -173,6 +245,15 @@ struct PlanDetailView: View {
         .padding(.horizontal)
     }
 
+    private func deleteExercise(_ exercise: PlannedExercise, from day: TrainingDay) {
+        modelContext.delete(exercise)
+        // Reindex remaining exercises
+        for (index, ex) in day.sortedExercises.filter({ $0.id != exercise.id }).enumerated() {
+            ex.orderIndex = index
+        }
+        try? modelContext.save()
+    }
+
     private var scienceNoteSection: some View {
         VStack(alignment: .leading, spacing: 8) {
             Button {
@@ -180,7 +261,7 @@ struct PlanDetailView: View {
             } label: {
                 HStack {
                     Image(systemName: "brain.head.profile")
-                    Text("Why This Works")
+                    Text(L("plans.whyThisWorks", defaultValue: "Why This Works"))
                         .font(.subheadline.weight(.medium))
                     Spacer()
                     Image(systemName: showScienceNote ? "chevron.up" : "chevron.down")

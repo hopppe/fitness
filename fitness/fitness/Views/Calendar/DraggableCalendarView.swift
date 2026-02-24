@@ -15,7 +15,7 @@ struct DraggableCalendarView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("WEEK VIEW")
+            Text(L("calendar.weekView", defaultValue: "WEEK VIEW"))
                 .sectionHeaderStyle()
 
             HStack(spacing: 6) {

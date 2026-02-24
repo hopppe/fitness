@@ -2,6 +2,11 @@ import SwiftUI
 import SwiftData
 import Charts
 
+private struct ExerciseDetailItem: Identifiable {
+    let name: String
+    var id: String { name }
+}
+
 struct ProgressDashboardView: View {
     @Environment(\.modelContext) private var modelContext
     let user: UserProfile
@@ -39,9 +44,17 @@ struct ProgressDashboardView: View {
                     volumeChartSection
                         .staggerIn(index: 5)
 
+                    // Exercise progress
+                    exerciseProgressSection
+                        .staggerIn(index: 6)
+
+                    // Muscle volume
+                    muscleVolumeSection
+                        .staggerIn(index: 7)
+
                     // Recent workouts
                     recentWorkoutsSection
-                        .staggerIn(index: 6)
+                        .staggerIn(index: 8)
                 }
                 .padding(.vertical)
             }
@@ -50,7 +63,7 @@ struct ProgressDashboardView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .principal) {
-                    Text("Progress")
+                    Text(L("progress.title", defaultValue: "Progress"))
                         .font(.system(.headline, design: .rounded, weight: .semibold))
                 }
             }
@@ -83,23 +96,23 @@ struct ProgressDashboardView: View {
     private var statsGrid: some View {
         LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
             StatCard(
-                title: "Workouts",
+                title: L("progress.workouts", defaultValue: "Workouts"),
                 value: "\(viewModel.totalWorkouts(user: user))",
                 icon: "figure.strengthtraining.traditional"
             )
             StatCard(
-                title: "This Week",
+                title: L("progress.thisWeek", defaultValue: "This Week"),
                 value: "\(viewModel.sessionsThisWeek(user: user))",
                 icon: "calendar"
             )
             StatCard(
-                title: "Streak",
-                value: "\(viewModel.currentStreak(user: user)) days",
+                title: L("progress.streak", defaultValue: "Streak"),
+                value: "\(viewModel.currentStreak(user: user)) \(L("progress.days", defaultValue: "days"))",
                 icon: "flame.fill",
                 color: .orange
             )
             StatCard(
-                title: "Latest Weight",
+                title: L("progress.latestWeight", defaultValue: "Latest Weight"),
                 value: latestWeightText,
                 icon: "scalemass.fill"
             )
@@ -109,7 +122,7 @@ struct ProgressDashboardView: View {
 
     private var latestWeightText: String {
         guard let latest = viewModel.recentWeighIns(user: user).first else { return "—" }
-        return String(format: "%.1f kg", latest.weightKg)
+        return user.formatWeight(latest.weightKg)
     }
 
     // MARK: - Weight Chart
@@ -117,7 +130,7 @@ struct ProgressDashboardView: View {
     private var weightChartSection: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text("BODY WEIGHT")
+                Text(L("progress.bodyWeight", defaultValue: "BODY WEIGHT"))
                     .sectionHeaderStyle()
                 Spacer()
                 timeRangePicker
@@ -148,7 +161,7 @@ struct ProgressDashboardView: View {
                             .foregroundStyle(.green)
                             .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [6, 4]))
                             .annotation(position: .top, alignment: .trailing) {
-                                Text("Goal")
+                                Text(L("progress.goal", defaultValue: "Goal"))
                                     .font(.caption2)
                                     .foregroundStyle(.green)
                             }
@@ -158,9 +171,9 @@ struct ProgressDashboardView: View {
                 .padding(.horizontal)
             } else {
                 ContentUnavailableView(
-                    "Not Enough Data",
+                    L("progress.notEnoughData", defaultValue: "Not Enough Data"),
                     systemImage: "chart.line.uptrend.xyaxis",
-                    description: Text("Log at least 2 weigh-ins to see your trend")
+                    description: Text(L("progress.logWeighIns", defaultValue: "Log at least 2 weigh-ins to see your trend"))
                 )
                 .frame(height: 200)
             }
@@ -171,7 +184,7 @@ struct ProgressDashboardView: View {
 
     private var volumeChartSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("WORKOUT VOLUME")
+            Text(L("progress.workoutVolume", defaultValue: "WORKOUT VOLUME"))
                 .sectionHeaderStyle()
                 .padding(.horizontal)
 
@@ -188,9 +201,9 @@ struct ProgressDashboardView: View {
                 .padding(.horizontal)
             } else {
                 ContentUnavailableView(
-                    "No Workout Data",
+                    L("progress.noWorkoutData", defaultValue: "No Workout Data"),
                     systemImage: "chart.bar.fill",
-                    description: Text("Complete workouts to see your volume trend")
+                    description: Text(L("progress.completeForVolume", defaultValue: "Complete workouts to see your volume trend"))
                 )
                 .frame(height: 180)
             }
@@ -201,16 +214,16 @@ struct ProgressDashboardView: View {
 
     private var recentWorkoutsSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("RECENT WORKOUTS")
+            Text(L("progress.recentWorkouts", defaultValue: "RECENT WORKOUTS"))
                 .sectionHeaderStyle()
                 .padding(.horizontal)
 
             let sessions = viewModel.completedSessions(user: user).prefix(5)
             if sessions.isEmpty {
                 ContentUnavailableView(
-                    "No Workouts Yet",
+                    L("progress.noWorkoutsYet", defaultValue: "No Workouts Yet"),
                     systemImage: "figure.strengthtraining.traditional",
-                    description: Text("Start your first workout to track progress")
+                    description: Text(L("progress.startFirst", defaultValue: "Start your first workout to track progress"))
                 )
             } else {
                 ForEach(Array(sessions)) { session in
@@ -227,7 +240,7 @@ struct ProgressDashboardView: View {
                             Text(session.formattedDuration)
                                 .font(AppFont.metric)
                                 .contentTransition(.numericText())
-                            Text("\(session.exerciseLogs.filter(\.isCompleted).count) exercises")
+                            Text("\(session.exerciseLogs.filter(\.isCompleted).count) \(L("common.exercises", defaultValue: "exercises"))")
                                 .font(AppFont.unit)
                                 .foregroundStyle(.secondary)
                         }
@@ -253,16 +266,16 @@ struct ProgressDashboardView: View {
 
     private var estimated1RMSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("ESTIMATED 1RM")
+            Text(L("progress.estimated1RM", defaultValue: "ESTIMATED 1RM"))
                 .sectionHeaderStyle()
                 .padding(.horizontal)
 
             let maxes = viewModel.big3Maxes(user: user)
             if maxes.isEmpty {
                 ContentUnavailableView(
-                    "No Strength Data",
+                    L("progress.noStrengthData", defaultValue: "No Strength Data"),
                     systemImage: "dumbbell.fill",
-                    description: Text("Complete workouts to see estimated maxes")
+                    description: Text(L("progress.completeForMaxes", defaultValue: "Complete workouts to see estimated maxes"))
                 )
                 .frame(height: 120)
             } else {
@@ -273,14 +286,14 @@ struct ProgressDashboardView: View {
                                 .font(AppFont.unit)
                                 .foregroundStyle(.secondary)
                             HStack(spacing: 2) {
-                                Text("\(lift.estimated1RM, specifier: "%.0f")")
+                                Text("\(user.displayWeight(lift.estimated1RM), specifier: "%.0f")")
                                     .font(AppFont.hero(48))
                                     .contentTransition(.numericText())
                                 Image(systemName: lift.trend == .up ? "arrow.up" : (lift.trend == .down ? "arrow.down" : "minus"))
                                     .font(.caption2)
                                     .foregroundStyle(lift.trend == .up ? .green : (lift.trend == .down ? .red : .secondary))
                             }
-                            Text("kg")
+                            Text(user.weightUnit)
                                 .font(AppFont.unit)
                                 .foregroundStyle(.secondary)
                         }
@@ -293,9 +306,9 @@ struct ProgressDashboardView: View {
 
     private func shortLiftName(_ name: String) -> String {
         switch name {
-        case "Barbell Bench Press": return "Bench"
-        case "Barbell Squat": return "Squat"
-        case "Barbell Deadlift": return "Deadlift"
+        case "Barbell Bench Press": return L("progress.bench", defaultValue: "Bench")
+        case "Barbell Squat": return L("progress.squat", defaultValue: "Squat")
+        case "Barbell Deadlift": return L("progress.deadlift", defaultValue: "Deadlift")
         default: return name
         }
     }
@@ -304,7 +317,7 @@ struct ProgressDashboardView: View {
 
     private var estimated1RMChartSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("1RM PROGRESS")
+            Text(L("progress.1rmProgress", defaultValue: "1RM PROGRESS"))
                 .sectionHeaderStyle()
                 .padding(.horizontal)
 
@@ -333,7 +346,7 @@ struct ProgressDashboardView: View {
                             .foregroundStyle(.blue)
                             .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [6, 4]))
                             .annotation(position: .top, alignment: .leading) {
-                                Text("Bench Goal")
+                                Text(L("progress.benchGoal", defaultValue: "Bench Goal"))
                                     .font(.caption2)
                                     .foregroundStyle(.blue)
                             }
@@ -343,7 +356,7 @@ struct ProgressDashboardView: View {
                             .foregroundStyle(.green)
                             .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [6, 4]))
                             .annotation(position: .top, alignment: .center) {
-                                Text("Squat Goal")
+                                Text(L("progress.squatGoal", defaultValue: "Squat Goal"))
                                     .font(.caption2)
                                     .foregroundStyle(.green)
                             }
@@ -353,7 +366,7 @@ struct ProgressDashboardView: View {
                             .foregroundStyle(.orange)
                             .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [6, 4]))
                             .annotation(position: .top, alignment: .trailing) {
-                                Text("Deadlift Goal")
+                                Text(L("progress.deadliftGoal", defaultValue: "Deadlift Goal"))
                                     .font(.caption2)
                                     .foregroundStyle(.orange)
                             }
@@ -364,9 +377,9 @@ struct ProgressDashboardView: View {
                 .padding(.horizontal)
             } else {
                 ContentUnavailableView(
-                    "Not Enough Data",
+                    L("progress.notEnoughData", defaultValue: "Not Enough Data"),
                     systemImage: "chart.line.uptrend.xyaxis",
-                    description: Text("Log more workouts to see strength trends")
+                    description: Text(L("progress.logMoreWorkouts", defaultValue: "Log more workouts to see strength trends"))
                 )
                 .frame(height: 150)
             }
@@ -378,13 +391,13 @@ struct ProgressDashboardView: View {
     private var vo2MaxSection: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text("CARDIO FITNESS")
+                Text(L("progress.cardioFitness", defaultValue: "CARDIO FITNESS"))
                     .sectionHeaderStyle()
                 Spacer()
                 Button {
                     showLogRunSheet = true
                 } label: {
-                    Label("Log Run", systemImage: "figure.run")
+                    Label(L("progress.logRun", defaultValue: "Log Run"), systemImage: "figure.run")
                         .font(.subheadline)
                 }
             }
@@ -433,9 +446,9 @@ struct ProgressDashboardView: View {
                 }
             } else {
                 ContentUnavailableView(
-                    "No Cardio Data",
+                    L("progress.noCardioData", defaultValue: "No Cardio Data"),
                     systemImage: "figure.run",
-                    description: Text("Log a run to estimate your VO2max")
+                    description: Text(L("progress.logRunForVO2", defaultValue: "Log a run to estimate your VO2max"))
                 )
                 .frame(height: 120)
             }
@@ -452,10 +465,167 @@ struct ProgressDashboardView: View {
         }
     }
 
+    // MARK: - Exercise Progress
+
+    @State private var exerciseDetailName: String?
+
+    private var exerciseProgressSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(L("progress.exerciseProgress", defaultValue: "EXERCISE PROGRESS"))
+                .sectionHeaderStyle()
+                .padding(.horizontal)
+
+            let topExercises = viewModel.topExercises(user: user)
+            if topExercises.isEmpty {
+                ContentUnavailableView(
+                    L("progress.noStrengthData", defaultValue: "No Exercise Data"),
+                    systemImage: "chart.line.uptrend.xyaxis",
+                    description: Text(L("progress.completeForExercise", defaultValue: "Complete workouts to see exercise progress"))
+                )
+                .frame(height: 120)
+            } else {
+                ForEach(topExercises, id: \.name) { exercise in
+                    Button {
+                        if selectedExercise == exercise.name {
+                            exerciseDetailName = exercise.name
+                        } else {
+                            selectedExercise = exercise.name
+                        }
+                    } label: {
+                        VStack(alignment: .leading, spacing: 8) {
+                            HStack {
+                                Text(exercise.name)
+                                    .font(AppFont.cardLabel)
+                                    .foregroundStyle(.primary)
+                                Spacer()
+                                Image(systemName: exercise.trend == .up ? "arrow.up.right" : (exercise.trend == .down ? "arrow.down.right" : "minus"))
+                                    .font(.caption)
+                                    .foregroundStyle(exercise.trend == .up ? .green : (exercise.trend == .down ? .red : .secondary))
+                            }
+
+                            if selectedExercise == exercise.name {
+                                let history = viewModel.estimated1RMHistory(user: user, exerciseName: exercise.name)
+                                if history.count >= 2 {
+                                    Chart(history) { point in
+                                        LineMark(
+                                            x: .value("Date", point.date),
+                                            y: .value("e1RM", user.displayWeight(point.estimated1RM))
+                                        )
+                                        .foregroundStyle(ThemeManager.shared.currentAccent)
+                                        .interpolationMethod(.catmullRom)
+                                    }
+                                    .frame(height: 120)
+
+                                    Text("Tap again for full details")
+                                        .font(.caption2)
+                                        .foregroundStyle(.tertiary)
+                                } else {
+                                    Text(L("progress.notEnoughForChart", defaultValue: "Not enough data for chart"))
+                                        .font(.caption)
+                                        .foregroundStyle(.tertiary)
+                                }
+                            }
+                        }
+                    }
+                    .buttonStyle(.plain)
+                    .padding(12)
+                    .background {
+                        RoundedRectangle(cornerRadius: 10)
+                            .fill(ThemeManager.shared.cardBackground)
+                    }
+                    .padding(.horizontal)
+                }
+            }
+        }
+        .sheet(item: Binding(
+            get: { exerciseDetailName.map { ExerciseDetailItem(name: $0) } },
+            set: { exerciseDetailName = $0?.name }
+        )) { item in
+            ExerciseProgressDetailView(
+                exerciseName: item.name,
+                history: viewModel.exerciseHistory(user: user, name: item.name)
+            )
+            .liquidGlassSheet()
+        }
+    }
+
+    // MARK: - Muscle Volume
+
+    private var muscleVolumeSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(L("progress.muscleVolume", defaultValue: "MUSCLE VOLUME (THIS WEEK)"))
+                .sectionHeaderStyle()
+                .padding(.horizontal)
+
+            let data = viewModel.weeklyVolumeByMuscle(user: user)
+            if data.isEmpty {
+                ContentUnavailableView(
+                    L("progress.noVolumeData", defaultValue: "No Volume Data"),
+                    systemImage: "chart.bar.fill",
+                    description: Text(L("progress.completeForMuscle", defaultValue: "Complete workouts this week to track muscle volume"))
+                )
+                .frame(height: 120)
+            } else {
+                ForEach(data) { item in
+                    VStack(alignment: .leading, spacing: 4) {
+                        HStack {
+                            Text(item.muscle.displayName)
+                                .font(AppFont.cardLabel)
+                            Spacer()
+                            Text("\(item.weeklySets) \(L("progress.sets", defaultValue: "sets"))")
+                                .font(AppFont.unit)
+                                .foregroundStyle(.secondary)
+                        }
+
+                        // Volume bar with MEV/MRV reference
+                        GeometryReader { geo in
+                            let mrv = CGFloat(item.muscle.maxRecoverableVolume)
+                            let mev = CGFloat(item.muscle.minEffectiveVolume)
+                            let current = CGFloat(item.weeklySets)
+                            let width = geo.size.width
+
+                            ZStack(alignment: .leading) {
+                                // Background
+                                RoundedRectangle(cornerRadius: 4)
+                                    .fill(ThemeManager.shared.tertiaryFill)
+
+                                // Current volume bar
+                                RoundedRectangle(cornerRadius: 4)
+                                    .fill(current > mrv ? Color.red : ThemeManager.shared.currentAccent)
+                                    .frame(width: min(width, width * (current / mrv)))
+
+                                // MEV marker
+                                Rectangle()
+                                    .fill(Color.yellow)
+                                    .frame(width: 2)
+                                    .offset(x: width * (mev / mrv))
+                            }
+                        }
+                        .frame(height: 8)
+                    }
+                    .padding(.horizontal)
+                }
+
+                // Legend
+                HStack(spacing: 16) {
+                    HStack(spacing: 4) {
+                        Circle().fill(Color.yellow).frame(width: 6, height: 6)
+                        Text(L("progress.mev", defaultValue: "MEV")).font(.caption2).foregroundStyle(.secondary)
+                    }
+                    HStack(spacing: 4) {
+                        Rectangle().fill(Color.red).frame(width: 12, height: 6).clipShape(RoundedRectangle(cornerRadius: 2))
+                        Text(L("progress.overMRV", defaultValue: "Over MRV")).font(.caption2).foregroundStyle(.secondary)
+                    }
+                }
+                .padding(.horizontal)
+            }
+        }
+    }
+
     // MARK: - Helpers
 
     private var timeRangePicker: some View {
-        Picker("Range", selection: $viewModel.selectedTimeRange) {
+        Picker(L("progress.range", defaultValue: "Range"), selection: $viewModel.selectedTimeRange) {
             ForEach(ProgressViewModel.TimeRange.allCases, id: \.self) { range in
                 Text(range.rawValue).tag(range)
             }
@@ -470,10 +640,10 @@ struct ProgressDashboardView: View {
     private var weighInSheet: some View {
         NavigationStack {
             VStack(spacing: 24) {
-                Text("Log Weight")
+                Text(L("progress.logWeight", defaultValue: "Log Weight"))
                     .font(.title2.bold())
 
-                TextField("Weight in kg", text: $newWeight)
+                TextField("Weight in \(user.weightUnit)", text: $newWeight)
                     .keyboardType(.decimalPad)
                     .font(.system(.largeTitle, design: .rounded, weight: .bold))
                     .multilineTextAlignment(.center)
@@ -483,12 +653,13 @@ struct ProgressDashboardView: View {
 
                 Button {
                     if let weight = Double(newWeight), weight > 0 {
-                        viewModel.addWeighIn(weightKg: weight, user: user, context: modelContext)
+                        let weightKg = user.storeWeight(weight)
+                        viewModel.addWeighIn(weightKg: weightKg, user: user, context: modelContext)
                         newWeight = ""
                         showWeighInSheet = false
                     }
                 } label: {
-                    Text("Save")
+                    Text(L("progress.save", defaultValue: "Save"))
                         .font(.headline)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 14)
@@ -502,7 +673,7 @@ struct ProgressDashboardView: View {
             .padding(24)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Cancel") { showWeighInSheet = false }
+                    Button(L("progress.cancel", defaultValue: "Cancel")) { showWeighInSheet = false }
                 }
             }
         }

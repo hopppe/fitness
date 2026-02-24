@@ -42,7 +42,7 @@ struct CalendarDaySheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Done") { dismiss() }
+                    Button(L("common.done", defaultValue: "Done")) { dismiss() }
                 }
             }
         }
@@ -57,7 +57,7 @@ struct CalendarDaySheet: View {
                     Text(workout.dayLabel)
                         .font(.title2.bold())
                     if let day = workout.trainingDay {
-                        Text("\(day.exercises.count) exercises")
+                        Text("\(day.exercises.count) \(L("common.exercises", defaultValue: "exercises"))")
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                     }
@@ -65,7 +65,7 @@ struct CalendarDaySheet: View {
                 Spacer()
 
                 if workout.isCompleted {
-                    Label("Completed", systemImage: "checkmark.circle.fill")
+                    Label(L("workout.completed", defaultValue: "Completed"), systemImage: "checkmark.circle.fill")
                         .font(.caption.weight(.medium))
                         .foregroundStyle(.green)
                 }
@@ -79,7 +79,7 @@ struct CalendarDaySheet: View {
                     workoutViewModel.startWorkout(from: day, plan: plan, context: modelContext)
                     dismiss()
                 } label: {
-                    Label("Start Workout", systemImage: "play.fill")
+                    Label(L("calendar.startWorkout", defaultValue: "Start Workout"), systemImage: "play.fill")
                         .font(.headline)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 14)
@@ -92,7 +92,7 @@ struct CalendarDaySheet: View {
                 viewModel.removeScheduledWorkout(workout, context: modelContext)
                 dismiss()
             } label: {
-                Label("Remove from Schedule", systemImage: "trash")
+                Label(L("calendar.removeFromSchedule", defaultValue: "Remove from Schedule"), systemImage: "trash")
                     .font(.subheadline)
             }
         }
@@ -102,7 +102,7 @@ struct CalendarDaySheet: View {
 
     private var completedSessionsView: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("COMPLETED")
+            Text(L("workout.completed", defaultValue: "COMPLETED"))
                 .sectionHeaderStyle()
 
             ForEach(sessionsOnDate, id: \.id) { session in
@@ -128,12 +128,12 @@ struct CalendarDaySheet: View {
 
     private var assignWorkoutView: some View {
         VStack(spacing: 16) {
-            Text("No workout scheduled")
+            Text(L("calendar.noWorkout", defaultValue: "No workout scheduled"))
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
 
             if let plan = user.activePlan {
-                Text("Assign a workout:")
+                Text(L("calendar.assignWorkout", defaultValue: "Assign a workout:"))
                     .font(.subheadline.weight(.medium))
 
                 ForEach(plan.sortedTrainingDays, id: \.id) { day in
@@ -145,7 +145,7 @@ struct CalendarDaySheet: View {
                             Text(day.label.displayName)
                                 .font(.subheadline.weight(.medium))
                             Spacer()
-                            Text("\(day.exercises.count) exercises")
+                            Text("\(day.exercises.count) \(L("common.exercises", defaultValue: "exercises"))")
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                             Image(systemName: "plus.circle.fill")
@@ -157,7 +157,7 @@ struct CalendarDaySheet: View {
                     .buttonStyle(.plain)
                 }
             } else {
-                Text("Create a plan first to schedule workouts.")
+                Text(L("calendar.createPlanFirst", defaultValue: "Create a plan first to schedule workouts."))
                     .font(.caption)
                     .foregroundStyle(.tertiary)
             }

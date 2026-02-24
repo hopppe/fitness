@@ -24,6 +24,9 @@ final class UserProfile {
     var bodyweightKg: Double?
     var usesMetric: Bool
 
+    // Audio preferences
+    var restTimerSoundEnabled: Bool
+
     // Notification preferences
     var notificationsEnabled: Bool
     var notificationTimeHour: Int
@@ -77,6 +80,7 @@ final class UserProfile {
         self.deadlift1RM = nil
         self.bodyweightKg = nil
         self.usesMetric = true
+        self.restTimerSoundEnabled = true
         self.notificationsEnabled = false
         self.notificationTimeHour = 8
         self.notificationTimeMinute = 0
@@ -125,5 +129,25 @@ final class UserProfile {
 
     var hasAnyMaxes: Bool {
         benchPress1RM != nil || squat1RM != nil || deadlift1RM != nil
+    }
+
+    var weightUnit: String {
+        usesMetric ? "kg" : "lbs"
+    }
+
+    /// Convert kg to display weight respecting unit preference
+    func displayWeight(_ kg: Double) -> Double {
+        usesMetric ? kg : kg * 2.20462
+    }
+
+    /// Format a weight in kg to a display string with unit
+    func formatWeight(_ kg: Double) -> String {
+        let value = displayWeight(kg)
+        return String(format: "%.1f %@", value, weightUnit)
+    }
+
+    /// Convert display-unit weight back to kg for storage
+    func storeWeight(_ displayValue: Double) -> Double {
+        usesMetric ? displayValue : displayValue / 2.20462
     }
 }

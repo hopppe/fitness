@@ -54,6 +54,9 @@ struct FitnessApp: App {
             } else if let accent = AccentColorOption(rawValue: user.accentColorRaw) {
                 ThemeManager.shared.accentColor = accent
             }
+
+            // Restore language
+            LocalizationManager.shared.setLanguage(user.appLanguage)
         }
     }
 }
@@ -65,21 +68,35 @@ struct RootView: View {
     @Binding var hasCompletedOnboarding: Bool
     @Binding var currentUser: UserProfile?
 
+    @State private var onboardingViewModel = OnboardingViewModel()
+
+    private var locManager: LocalizationManager { LocalizationManager.shared }
+
     var body: some View {
         Group {
             if hasCompletedOnboarding, let user = currentUser {
                 MainTabView(user: user)
+                    .onChange(of: user.language) { _, _ in
+                        LocalizationManager.shared.setLanguage(user.appLanguage)
+                    }
             } else {
-                OnboardingContainerView(hasCompletedOnboarding: $hasCompletedOnboarding)
+                OnboardingContainerView(viewModel: onboardingViewModel, hasCompletedOnboarding: $hasCompletedOnboarding)
                     .onChange(of: hasCompletedOnboarding) { _, newValue in
                         if newValue {
-                            // Fetch the newly created user
                             let descriptor = FetchDescriptor<UserProfile>()
                             currentUser = try? modelContext.fetch(descriptor).first
+                            if let user = currentUser {
+                                LocalizationManager.shared.setLanguage(user.appLanguage)
+                            }
                         }
+                    }
+                    .onChange(of: onboardingViewModel.selectedLanguage) { _, newLang in
+                        LocalizationManager.shared.setLanguage(newLang)
                     }
             }
         }
+        .environment(\.locale, locManager.locale)
+        .environment(\.layoutDirection, locManager.layoutDirection)
         .animation(.easeInOut(duration: 0.5), value: hasCompletedOnboarding)
     }
 }

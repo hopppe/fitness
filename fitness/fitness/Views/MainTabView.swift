@@ -9,21 +9,29 @@ struct MainTabView: View {
     var body: some View {
         ZStack {
             TabView(selection: $selectedTab) {
-                Tab("Home", systemImage: "house.fill", value: 0) {
-                    HomeView(user: user, workoutViewModel: workoutViewModel)
-                }
+                HomeView(user: user, workoutViewModel: workoutViewModel)
+                    .tabItem {
+                        Label(L("tab.home", defaultValue: "Home"), systemImage: "house.fill")
+                    }
+                    .tag(0)
 
-                Tab("Calendar", systemImage: "calendar", value: 1) {
-                    CalendarView(user: user, workoutViewModel: workoutViewModel)
-                }
+                CalendarView(user: user, workoutViewModel: workoutViewModel)
+                    .tabItem {
+                        Label(L("tab.calendar", defaultValue: "Calendar"), systemImage: "calendar")
+                    }
+                    .tag(1)
 
-                Tab("Progress", systemImage: "chart.line.uptrend.xyaxis", value: 2) {
-                    ProgressDashboardView(user: user)
-                }
+                ProgressDashboardView(user: user)
+                    .tabItem {
+                        Label(L("tab.progress", defaultValue: "Progress"), systemImage: "chart.line.uptrend.xyaxis")
+                    }
+                    .tag(2)
 
-                Tab("Settings", systemImage: "gearshape.fill", value: 3) {
-                    SettingsView(user: user)
-                }
+                SettingsView(user: user)
+                    .tabItem {
+                        Label(L("tab.settings", defaultValue: "Settings"), systemImage: "gearshape.fill")
+                    }
+                    .tag(3)
             }
             .liquidGlassTabBar()
             .tint(ThemeManager.shared.currentAccent)

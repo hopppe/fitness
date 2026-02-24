@@ -40,16 +40,16 @@ final class OnboardingViewModel {
 
         var title: String {
             switch self {
-            case .language: return String(localized: "onboarding.language", defaultValue: "Language")
-            case .experience: return String(localized: "onboarding.experience", defaultValue: "Experience")
-            case .goal: return String(localized: "onboarding.goal", defaultValue: "Your Goal")
-            case .equipment: return String(localized: "onboarding.equipment", defaultValue: "Equipment")
-            case .schedule: return String(localized: "onboarding.schedule", defaultValue: "Schedule")
-            case .strengthProfile: return String(localized: "onboarding.strength", defaultValue: "Your Strength")
-            case .goals: return String(localized: "onboarding.goals", defaultValue: "Your Goals")
-            case .generating: return String(localized: "onboarding.generating", defaultValue: "Building Your Plan")
-            case .welcome: return String(localized: "onboarding.welcome", defaultValue: "You're All Set")
-            case .complete: return String(localized: "onboarding.complete", defaultValue: "Ready!")
+            case .language: return L("onboarding.language", defaultValue: "Language")
+            case .experience: return L("onboarding.experience", defaultValue: "Experience")
+            case .goal: return L("onboarding.goal", defaultValue: "Your Goal")
+            case .equipment: return L("onboarding.equipment", defaultValue: "Equipment")
+            case .schedule: return L("onboarding.schedule", defaultValue: "Schedule")
+            case .strengthProfile: return L("onboarding.strength", defaultValue: "Your Strength")
+            case .goals: return L("onboarding.goals", defaultValue: "Your Goals")
+            case .generating: return L("onboarding.generating", defaultValue: "Building Your Plan")
+            case .welcome: return L("onboarding.welcome", defaultValue: "You're All Set")
+            case .complete: return L("onboarding.complete", defaultValue: "Ready!")
             }
         }
 

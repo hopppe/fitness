@@ -3,7 +3,7 @@ import SwiftData
 
 struct OnboardingContainerView: View {
     @Environment(\.modelContext) private var modelContext
-    @State private var viewModel = OnboardingViewModel()
+    @Bindable var viewModel: OnboardingViewModel
     @Binding var hasCompletedOnboarding: Bool
 
     var body: some View {
@@ -64,7 +64,7 @@ struct OnboardingContainerView: View {
                         } label: {
                             HStack {
                                 Image(systemName: "chevron.left")
-                                Text("Back")
+                                Text(L("onboarding.back", defaultValue: "Back"))
                             }
                             .font(.body.weight(.medium))
                         }
@@ -93,7 +93,7 @@ struct OnboardingContainerView: View {
                         }
                     } label: {
                         HStack {
-                            Text(viewModel.isLastInputStep ? "Generate Plan" : "Next")
+                            Text(viewModel.isLastInputStep ? L("onboarding.generatePlan", defaultValue: "Generate Plan") : L("onboarding.next", defaultValue: "Next"))
                             Image(systemName: "chevron.right")
                         }
                         .font(.body.weight(.semibold))

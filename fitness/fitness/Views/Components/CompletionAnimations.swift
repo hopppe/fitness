@@ -92,7 +92,7 @@ struct GroundPoundView: View {
             }
 
             // DONE text
-            Text("DONE")
+            Text(L("workout.done", defaultValue: "DONE"))
                 .font(.system(size: 40, weight: .black, design: .rounded))
                 .foregroundStyle(ThemeManager.shared.currentAccent)
                 .scaleEffect(showText ? 1 : 2.5)
@@ -197,7 +197,7 @@ struct VictoryExplosionView: View {
                         .font(.system(size: 50))
                         .foregroundStyle(.yellow)
 
-                    Text("WORKOUT\nCOMPLETE")
+                    Text(L("workout.workoutComplete", defaultValue: "WORKOUT\nCOMPLETE"))
                         .font(.system(size: 36, weight: .black, design: .rounded))
                         .multilineTextAlignment(.center)
                         .foregroundStyle(.white)
@@ -208,10 +208,10 @@ struct VictoryExplosionView: View {
                 // Stats
                 if let session {
                     VStack(spacing: 12) {
-                        statRow("Duration", value: session.formattedDuration)
-                        statRow("Exercises", value: "\(session.exerciseLogs.filter(\.isCompleted).count)")
-                        statRow("Total Sets", value: "\(session.exerciseLogs.flatMap(\.setLogs).filter(\.isCompleted).count)")
-                        statRow("Volume", value: String(format: "%.0f kg", session.totalVolume))
+                        statRow(L("workout.duration", defaultValue: "Duration"), value: session.formattedDuration)
+                        statRow(L("common.exercises", defaultValue: "Exercises"), value: "\(session.exerciseLogs.filter(\.isCompleted).count)")
+                        statRow(L("workout.totalSets", defaultValue: "Total Sets"), value: "\(session.exerciseLogs.flatMap(\.setLogs).filter(\.isCompleted).count)")
+                        statRow(L("workout.volume", defaultValue: "Volume"), value: String(format: "%.0f kg", session.totalVolume))
                     }
                     .opacity(showStats ? 1 : 0)
                     .offset(y: showStats ? 0 : 20)
@@ -223,7 +223,7 @@ struct VictoryExplosionView: View {
                 Button {
                     onDismiss()
                 } label: {
-                    Text("CONTINUE")
+                    Text(L("workout.continue", defaultValue: "CONTINUE"))
                         .font(.headline.bold())
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 16)

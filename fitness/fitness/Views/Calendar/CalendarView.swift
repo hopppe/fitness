@@ -26,7 +26,7 @@ struct CalendarView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .principal) {
-                    Text("Calendar")
+                    Text(L("calendar.title", defaultValue: "Calendar"))
                         .font(.system(.headline, design: .rounded, weight: .semibold))
                 }
             }
@@ -165,7 +165,7 @@ struct CalendarView: View {
         return Group {
             if !upcoming.isEmpty {
                 VStack(alignment: .leading, spacing: 12) {
-                    Text("UPCOMING")
+                    Text(L("calendar.upcoming", defaultValue: "UPCOMING"))
                         .sectionHeaderStyle()
 
                     ForEach(Array(upcoming), id: \.id) { workout in
@@ -179,7 +179,7 @@ struct CalendarView: View {
                             }
                             Spacer()
                             if calendar.isDateInToday(workout.date) {
-                                Text("Today")
+                                Text(L("calendar.today", defaultValue: "Today"))
                                     .font(.caption.weight(.semibold))
                                     .foregroundStyle(ThemeManager.shared.currentAccent)
                             }

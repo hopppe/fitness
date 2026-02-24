@@ -16,28 +16,28 @@ struct LogCardioSessionView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section("Activity") {
-                    Picker("Type", selection: $activityType) {
+                Section(L("cardio.activity", defaultValue: "Activity")) {
+                    Picker(L("cardio.type", defaultValue: "Type"), selection: $activityType) {
                         ForEach(CardioSession.ActivityType.allCases) { type in
                             Text(type.displayName).tag(type)
                         }
                     }
                 }
 
-                Section("Distance & Duration") {
+                Section(L("cardio.distanceAndDuration", defaultValue: "Distance & Duration")) {
                     HStack {
-                        Text("Distance")
+                        Text(L("cardio.distance", defaultValue: "Distance"))
                         Spacer()
                         TextField("0.0", text: $distanceKm)
                             .keyboardType(.decimalPad)
                             .multilineTextAlignment(.trailing)
                             .frame(width: 80)
-                        Text("km")
+                        Text(L("cardio.km", defaultValue: "km"))
                             .foregroundStyle(.secondary)
                     }
 
                     HStack {
-                        Text("Duration")
+                        Text(L("cardio.duration", defaultValue: "Duration"))
                         Spacer()
                         TextField("min", text: $durationMinutes)
                             .keyboardType(.numberPad)
@@ -51,27 +51,27 @@ struct LogCardioSessionView: View {
                     }
                 }
 
-                Section("Heart Rate (optional)") {
+                Section(L("cardio.heartRate", defaultValue: "Heart Rate (optional)")) {
                     HStack {
-                        Text("Average HR")
+                        Text(L("cardio.averageHR", defaultValue: "Average HR"))
                         Spacer()
                         TextField("—", text: $averageHR)
                             .keyboardType(.numberPad)
                             .multilineTextAlignment(.trailing)
                             .frame(width: 80)
-                        Text("bpm")
+                        Text(L("cardio.bpm", defaultValue: "bpm"))
                             .foregroundStyle(.secondary)
                     }
                 }
 
-                Section("Notes") {
-                    TextField("How did it feel?", text: $notes, axis: .vertical)
+                Section(L("cardio.notes", defaultValue: "Notes")) {
+                    TextField(L("cardio.howDidItFeel", defaultValue: "How did it feel?"), text: $notes, axis: .vertical)
                         .lineLimit(3...6)
                 }
 
                 if activityType == .cooperTest {
                     Section {
-                        Text("Run as far as you can in exactly 12 minutes. Enter the total distance above. VO2max will be calculated automatically using the Cooper Test formula.")
+                        Text(L("cardio.cooperTest", defaultValue: "Run as far as you can in exactly 12 minutes. Enter the total distance above. VO2max will be calculated automatically using the Cooper Test formula."))
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
@@ -79,14 +79,14 @@ struct LogCardioSessionView: View {
             }
             .scrollContentBackground(.hidden)
             .themeBackground()
-            .navigationTitle("Log Run")
+            .navigationTitle(L("cardio.logRun", defaultValue: "Log Run"))
             .liquidGlassToolbar()
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }
+                    Button(L("common.cancel", defaultValue: "Cancel")) { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Save") { save() }
+                    Button(L("common.save", defaultValue: "Save")) { save() }
                         .disabled(Double(distanceKm) == nil)
                 }
             }

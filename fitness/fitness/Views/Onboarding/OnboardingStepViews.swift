@@ -58,10 +58,8 @@ struct GoalStepView: View {
         ScrollView {
             VStack(spacing: 12) {
                 ForEach(FitnessGoal.allCases) { goal in
-                    SelectionCard(
-                        title: goal.displayName,
-                        subtitle: goal.subtitle,
-                        icon: goal.iconName,
+                    GoalSelectionCard(
+                        goal: goal,
                         isSelected: viewModel.selectedGoal == goal
                     ) {
                         viewModel.selectedGoal = goal
@@ -71,6 +69,75 @@ struct GoalStepView: View {
             .padding(.horizontal)
             .padding(.top, 8)
         }
+    }
+}
+
+struct GoalSelectionCard: View {
+    let goal: FitnessGoal
+    let isSelected: Bool
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 16) {
+                // Prominent body silhouette
+                Image(systemName: goal.iconName)
+                    .font(.system(size: 36))
+                    .frame(width: 56, height: 56)
+                    .foregroundStyle(isSelected ? ThemeManager.shared.currentAccent : .secondary)
+                    .background(
+                        Circle()
+                            .fill(isSelected ? ThemeManager.shared.currentAccent.opacity(0.12) : ThemeManager.shared.tertiaryFill)
+                    )
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(goal.displayName)
+                        .font(.body.weight(.semibold))
+                        .foregroundStyle(.primary)
+                    Text(goal.subtitle)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+
+                Spacer()
+
+                Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
+                    .font(.title3)
+                    .foregroundStyle(isSelected ? ThemeManager.shared.currentAccent : Color(.tertiaryLabel))
+            }
+            .padding(16)
+            .background {
+                if #available(iOS 26.0, *) {
+                    RoundedRectangle(cornerRadius: 12)
+                        .fill(.clear)
+                        .overlay {
+                            RoundedRectangle(cornerRadius: 12)
+                                .strokeBorder(
+                                    isSelected ? ThemeManager.shared.currentAccent : .clear,
+                                    lineWidth: 1.5
+                                )
+                        }
+                } else {
+                    RoundedRectangle(cornerRadius: 12)
+                        .fill(isSelected ?
+                              ThemeManager.shared.currentAccent.opacity(0.1) :
+                                ThemeManager.shared.cardBackground)
+                        .overlay {
+                            RoundedRectangle(cornerRadius: 12)
+                                .strokeBorder(
+                                    isSelected ? ThemeManager.shared.currentAccent : .clear,
+                                    lineWidth: 1.5
+                                )
+                        }
+                }
+            }
+        }
+        .buttonStyle(.plain)
+        .liquidGlassCard(
+            tint: isSelected ? ThemeManager.shared.currentAccent.opacity(0.1) : nil,
+            interactive: true,
+            cornerRadius: 12
+        )
     }
 }
 
@@ -111,7 +178,7 @@ struct ScheduleStepView: View {
 
             // Days per week
             VStack(spacing: 12) {
-                Text("Training Days Per Week")
+                Text(L("onboarding.trainingDays", defaultValue: "Training Days Per Week"))
                     .font(.headline)
 
                 daysPerWeekView
@@ -119,7 +186,7 @@ struct ScheduleStepView: View {
 
             // Session duration
             VStack(spacing: 12) {
-                Text("Session Duration")
+                Text(L("onboarding.sessionDuration", defaultValue: "Session Duration"))
                     .font(.headline)
 
                 sessionDurationView
@@ -263,19 +330,19 @@ struct StrengthProfileStepView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 24) {
-                Text("Enter your known or estimated maxes")
+                Text(L("onboarding.enterMaxes", defaultValue: "Enter your known or estimated maxes"))
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
 
-                Text("Skip any you don't know — we'll estimate from your workouts")
+                Text(L("onboarding.skipMaxes", defaultValue: "Skip any you don't know — we'll estimate from your workouts"))
                     .font(.caption)
                     .foregroundStyle(.tertiary)
                     .multilineTextAlignment(.center)
 
                 // Bodyweight
                 maxInputField(
-                    title: "Bodyweight",
+                    title: L("strength.bodyweight", defaultValue: "Bodyweight"),
                     icon: "scalemass.fill",
                     value: $viewModel.bodyweight,
                     unit: "kg"
@@ -285,27 +352,27 @@ struct StrengthProfileStepView: View {
 
                 // Big 3
                 maxInputField(
-                    title: "Bench Press",
+                    title: L("strength.benchPress", defaultValue: "Bench Press"),
                     icon: "figure.strengthtraining.traditional",
                     value: $viewModel.benchPressMax,
                     unit: "kg",
-                    hint: "1RM or best estimate"
+                    hint: L("strength.1rmHint", defaultValue: "1RM or best estimate")
                 )
 
                 maxInputField(
-                    title: "Squat",
+                    title: L("strength.squat", defaultValue: "Squat"),
                     icon: "figure.strengthtraining.functional",
                     value: $viewModel.squatMax,
                     unit: "kg",
-                    hint: "1RM or best estimate"
+                    hint: L("strength.1rmHint", defaultValue: "1RM or best estimate")
                 )
 
                 maxInputField(
-                    title: "Deadlift",
+                    title: L("strength.deadlift", defaultValue: "Deadlift"),
                     icon: "figure.strengthtraining.traditional",
                     value: $viewModel.deadliftMax,
                     unit: "kg",
-                    hint: "1RM or best estimate"
+                    hint: L("strength.1rmHint", defaultValue: "1RM or best estimate")
                 )
 
                 // Show estimated other lifts if they entered bench
@@ -351,7 +418,7 @@ struct StrengthProfileStepView: View {
 
     private func estimatedLiftsPreview(bench: Double) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Estimated from your bench press:")
+            Text(L("onboarding.estimatedFromBench", defaultValue: "Estimated from your bench press:"))
                 .font(.caption.weight(.medium))
                 .foregroundStyle(.secondary)
 
@@ -392,18 +459,18 @@ struct GoalsStepView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 24) {
-                Text("Set targets to track your progress toward")
+                Text(L("onboarding.setTargets", defaultValue: "Set targets to track your progress toward"))
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
 
-                Text("All fields are optional — you can set or change these later in Settings")
+                Text(L("onboarding.allOptional", defaultValue: "All fields are optional — you can set or change these later in Settings"))
                     .font(.caption)
                     .foregroundStyle(.tertiary)
                     .multilineTextAlignment(.center)
 
                 goalInputField(
-                    title: "Goal Bodyweight",
+                    title: L("settings.goalBodyweight", defaultValue: "Goal Bodyweight"),
                     icon: "scalemass.fill",
                     value: $viewModel.goalBodyweight,
                     unit: "kg"
@@ -412,27 +479,27 @@ struct GoalsStepView: View {
                 Divider()
 
                 goalInputField(
-                    title: "Goal Bench Press",
+                    title: L("settings.goalBench", defaultValue: "Goal Bench Press"),
                     icon: "figure.strengthtraining.traditional",
                     value: $viewModel.goalBenchPress,
                     unit: "kg",
-                    hint: "1RM target"
+                    hint: L("strength.1rmHint", defaultValue: "1RM or best estimate")
                 )
 
                 goalInputField(
-                    title: "Goal Squat",
+                    title: L("settings.goalSquat", defaultValue: "Goal Squat"),
                     icon: "figure.strengthtraining.functional",
                     value: $viewModel.goalSquat,
                     unit: "kg",
-                    hint: "1RM target"
+                    hint: L("strength.1rmHint", defaultValue: "1RM or best estimate")
                 )
 
                 goalInputField(
-                    title: "Goal Deadlift",
+                    title: L("settings.goalDeadlift", defaultValue: "Goal Deadlift"),
                     icon: "figure.strengthtraining.traditional",
                     value: $viewModel.goalDeadlift,
                     unit: "kg",
-                    hint: "1RM target"
+                    hint: L("strength.1rmHint", defaultValue: "1RM or best estimate")
                 )
             }
             .padding(.horizontal)
@@ -484,14 +551,14 @@ struct GeneratingStepView: View {
             ProgressView()
                 .scaleEffect(1.5)
 
-            Text("Building your personalized plan...")
+            Text(L("onboarding.buildingPlan", defaultValue: "Building your personalized plan..."))
                 .font(.title3)
                 .foregroundStyle(.secondary)
 
             VStack(alignment: .leading, spacing: 8) {
-                Label("Analyzing your goal", systemImage: "checkmark.circle.fill")
-                Label("Selecting exercises for your equipment", systemImage: "checkmark.circle.fill")
-                Label("Optimizing sets & reps from research", systemImage: "checkmark.circle.fill")
+                Label(L("onboarding.analyzingGoal", defaultValue: "Analyzing your goal"), systemImage: "checkmark.circle.fill")
+                Label(L("onboarding.selectingExercises", defaultValue: "Selecting exercises for your equipment"), systemImage: "checkmark.circle.fill")
+                Label(L("onboarding.optimizingSets", defaultValue: "Optimizing sets & reps from research"), systemImage: "checkmark.circle.fill")
             }
             .font(.subheadline)
             .foregroundStyle(.secondary)
@@ -522,10 +589,10 @@ struct WelcomeStepView: View {
                         .font(.system(size: 56))
                         .foregroundStyle(ThemeManager.shared.currentAccent)
 
-                    Text("Your Plan is Ready")
+                    Text(L("onboarding.planReady", defaultValue: "Your Plan is Ready"))
                         .font(.system(size: 26, weight: .bold, design: .rounded))
 
-                    Text("Built from peer-reviewed research to match your goals")
+                    Text(L("onboarding.planSubtitle", defaultValue: "Built from peer-reviewed research to match your goals"))
                         .font(AppFont.cardLabel)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
@@ -551,7 +618,7 @@ struct WelcomeStepView: View {
                                         Text(day.label.displayName)
                                             .font(AppFont.cardLabel)
                                         Spacer()
-                                        Text("\(day.exercises.count) exercises")
+                                        Text("\(day.exercises.count) \(L("common.exercises", defaultValue: "exercises"))")
                                             .font(AppFont.unit)
                                             .foregroundStyle(.secondary)
                                     }
@@ -570,7 +637,7 @@ struct WelcomeStepView: View {
                 // Weekly schedule preview
                 if let profile = viewModel.generatedProfile {
                     VStack(alignment: .leading, spacing: 12) {
-                        Text("YOUR WEEK")
+                        Text(L("onboarding.yourWeek", defaultValue: "YOUR WEEK"))
                             .sectionHeaderStyle()
 
                         let cal = Calendar.current
@@ -602,7 +669,7 @@ struct WelcomeStepView: View {
                                         Circle()
                                             .fill(Color.clear)
                                             .frame(width: 6, height: 6)
-                                        Text("Rest")
+                                        Text(L("onboarding.rest", defaultValue: "Rest"))
                                             .font(.system(size: 8, weight: .medium, design: .rounded))
                                             .foregroundStyle(.tertiary)
                                     }
@@ -620,24 +687,24 @@ struct WelcomeStepView: View {
 
                 // How to use tips
                 VStack(alignment: .leading, spacing: 16) {
-                    Text("HOW IT WORKS")
+                    Text(L("onboarding.howItWorks", defaultValue: "HOW IT WORKS"))
                         .sectionHeaderStyle()
 
                     tipRow(icon: "play.circle.fill", color: .green,
-                           title: "Start a Workout",
-                           detail: "Tap the quick-start card on the Home tab to begin today's session")
+                           title: L("tip.startWorkout", defaultValue: "Start a Workout"),
+                           detail: L("tip.startWorkoutDetail", defaultValue: "Tap the quick-start card on the Home tab to begin today's session"))
 
                     tipRow(icon: "chart.line.uptrend.xyaxis", color: .blue,
-                           title: "Track Progress",
-                           detail: "Your estimated 1RM, volume, and body weight are tracked automatically")
+                           title: L("tip.trackProgress", defaultValue: "Track Progress"),
+                           detail: L("tip.trackProgressDetail", defaultValue: "Your estimated 1RM, volume, and body weight are tracked automatically"))
 
                     tipRow(icon: "arrow.up.right.circle.fill", color: .orange,
-                           title: "Auto Progression",
-                           detail: "Hit your reps and RPE targets, and the app increases weight for you next session")
+                           title: L("tip.autoProgression", defaultValue: "Auto Progression"),
+                           detail: L("tip.autoProgressionDetail", defaultValue: "Hit your reps and RPE targets, and the app increases weight for you next session"))
 
                     tipRow(icon: "arrow.triangle.2.circlepath.circle.fill", color: .purple,
-                           title: "Deload Weeks",
-                           detail: "Every few weeks, volume drops automatically so you recover and grow")
+                           title: L("tip.deloadWeeks", defaultValue: "Deload Weeks"),
+                           detail: L("tip.deloadWeeksDetail", defaultValue: "Every few weeks, volume drops automatically so you recover and grow"))
                 }
 
                 Spacer(minLength: 20)
@@ -650,7 +717,7 @@ struct WelcomeStepView: View {
                     hasCompletedOnboarding = true
                 }
             } label: {
-                Text("Let's Go")
+                Text(L("onboarding.letsGo", defaultValue: "Let's Go"))
                     .font(.body.weight(.semibold))
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 14)

@@ -41,9 +41,14 @@ struct LiquidGlassCard: ViewModifier {
 
 struct LiquidGlassToolbar: ViewModifier {
     func body(content: Content) -> some View {
-        content
-            .toolbarBackground(.ultraThinMaterial, for: .navigationBar)
-            .toolbarBackgroundVisibility(.visible, for: .navigationBar)
+        if #available(iOS 18.0, *) {
+            content
+                .toolbarBackground(.ultraThinMaterial, for: .navigationBar)
+                .toolbarBackgroundVisibility(.visible, for: .navigationBar)
+        } else {
+            content
+                .toolbarBackground(.ultraThinMaterial, for: .navigationBar)
+        }
     }
 }
 
@@ -51,9 +56,14 @@ struct LiquidGlassToolbar: ViewModifier {
 
 struct LiquidGlassTabBar: ViewModifier {
     func body(content: Content) -> some View {
-        content
-            .toolbarBackground(.ultraThinMaterial, for: .tabBar)
-            .toolbarBackgroundVisibility(.visible, for: .tabBar)
+        if #available(iOS 18.0, *) {
+            content
+                .toolbarBackground(.ultraThinMaterial, for: .tabBar)
+                .toolbarBackgroundVisibility(.visible, for: .tabBar)
+        } else {
+            content
+                .toolbarBackground(.ultraThinMaterial, for: .tabBar)
+        }
     }
 }
 

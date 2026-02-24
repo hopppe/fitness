@@ -10,9 +10,9 @@ struct SettingsView: View {
         NavigationStack {
             List {
                 // Profile Section
-                Section("Profile") {
+                Section(L("settings.profile", defaultValue: "Profile")) {
                     HStack {
-                        Text("Experience")
+                        Text(L("settings.experience", defaultValue: "Experience"))
                         Spacer()
                         Picker("", selection: Binding(
                             get: { user.experienceLevel },
@@ -25,7 +25,7 @@ struct SettingsView: View {
                     }
 
                     HStack {
-                        Text("Goal")
+                        Text(L("settings.goal", defaultValue: "Goal"))
                         Spacer()
                         Picker("", selection: Binding(
                             get: { user.fitnessGoal },
@@ -38,7 +38,7 @@ struct SettingsView: View {
                     }
 
                     HStack {
-                        Text("Equipment")
+                        Text(L("settings.equipment", defaultValue: "Equipment"))
                         Spacer()
                         Picker("", selection: Binding(
                             get: { user.equipmentTier },
@@ -52,7 +52,7 @@ struct SettingsView: View {
                 }
 
                 // Theme
-                Section("Theme") {
+                Section(L("settings.theme", defaultValue: "Theme")) {
                     LazyVGrid(columns: [
                         GridItem(.flexible()),
                         GridItem(.flexible()),
@@ -97,7 +97,7 @@ struct SettingsView: View {
 
                 // Notifications
                 Section {
-                    Toggle("Workout Reminders", isOn: Binding(
+                    Toggle(L("settings.workoutReminders", defaultValue: "Workout Reminders"), isOn: Binding(
                         get: { user.notificationsEnabled },
                         set: { newValue in
                             user.notificationsEnabled = newValue
@@ -123,7 +123,7 @@ struct SettingsView: View {
                     ))
 
                     if user.notificationsEnabled {
-                        DatePicker("Reminder Time", selection: Binding(
+                        DatePicker(L("settings.reminderTime", defaultValue: "Reminder Time"), selection: Binding(
                             get: {
                                 var components = DateComponents()
                                 components.hour = user.notificationTimeHour
@@ -143,19 +143,20 @@ struct SettingsView: View {
                         ), displayedComponents: .hourAndMinute)
                     }
                 } header: {
-                    Text("Notifications")
+                    Text(L("settings.notifications", defaultValue: "Notifications"))
                 } footer: {
-                    Text("Get reminded before scheduled workouts.")
+                    Text(L("settings.remindersFooter", defaultValue: "Get reminded before scheduled workouts."))
                 }
 
-                Section("Preferences") {
+                Section(L("settings.preferences", defaultValue: "Preferences")) {
                     HStack {
-                        Text("Language")
+                        Text(L("settings.language", defaultValue: "Language"))
                         Spacer()
                         Picker("", selection: Binding(
                             get: { user.appLanguage },
-                            set: {
-                                user.appLanguage = $0
+                            set: { newLang in
+                                user.appLanguage = newLang
+                                LocalizationManager.shared.setLanguage(newLang)
                                 try? modelContext.save()
                             }
                         )) {
@@ -168,51 +169,56 @@ struct SettingsView: View {
 
                 // Strength Maxes
                 Section {
-                    maxField("Bench Press", value: benchBinding)
-                    maxField("Squat", value: squatBinding)
-                    maxField("Deadlift", value: deadliftBinding)
-                    maxField("Bodyweight", value: bodyweightBinding)
+                    maxField(L("settings.benchPress", defaultValue: "Bench Press"), value: benchBinding)
+                    maxField(L("settings.squat", defaultValue: "Squat"), value: squatBinding)
+                    maxField(L("settings.deadlift", defaultValue: "Deadlift"), value: deadliftBinding)
+                    maxField(L("settings.bodyweight", defaultValue: "Bodyweight"), value: bodyweightBinding)
                 } header: {
-                    Text("Strength Maxes")
+                    Text(L("settings.strengthMaxes", defaultValue: "Strength Maxes"))
                 } footer: {
-                    Text("Enter your 1RM in \(user.usesMetric ? "kg" : "lbs"). These are used to prescribe working weights.")
+                    Text(L("settings.maxesFooter", defaultValue: "Enter your 1RM in \(user.usesMetric ? "kg" : "lbs"). These are used to prescribe working weights."))
                 }
 
                 // Goals
                 Section {
-                    maxField("Goal Bodyweight", value: goalBodyweightBinding)
-                    maxField("Goal Bench Press", value: goalBenchBinding)
-                    maxField("Goal Squat", value: goalSquatBinding)
-                    maxField("Goal Deadlift", value: goalDeadliftBinding)
+                    maxField(L("settings.goalBodyweight", defaultValue: "Goal Bodyweight"), value: goalBodyweightBinding)
+                    maxField(L("settings.goalBench", defaultValue: "Goal Bench Press"), value: goalBenchBinding)
+                    maxField(L("settings.goalSquat", defaultValue: "Goal Squat"), value: goalSquatBinding)
+                    maxField(L("settings.goalDeadlift", defaultValue: "Goal Deadlift"), value: goalDeadliftBinding)
                 } header: {
-                    Text("Goals")
+                    Text(L("settings.goals", defaultValue: "Goals"))
                 } footer: {
-                    Text("Set target values to see goal lines on your progress charts. Clear a field to remove the goal.")
+                    Text(L("settings.goalsFooter", defaultValue: "Set target values to see goal lines on your progress charts. Clear a field to remove the goal."))
                 }
 
-                // Units
+                // Units & Preferences
                 Section {
-                    Toggle("Use Metric (kg)", isOn: Binding(
+                    Toggle(L("settings.useMetric", defaultValue: "Use Metric (kg)"), isOn: Binding(
                         get: { user.usesMetric },
                         set: { user.usesMetric = $0; try? modelContext.save() }
                     ))
+
+                    Toggle(L("settings.restTimerSound", defaultValue: "Rest Timer Sound"), isOn: Binding(
+                        get: { user.restTimerSoundEnabled },
+                        set: { user.restTimerSoundEnabled = $0; try? modelContext.save() }
+                    ))
                 } header: {
-                    Text("Units")
+                    Text(L("settings.units", defaultValue: "Units & Preferences"))
                 }
 
                 // Science
-                Section("Science & Sources") {
+                Section(L("settings.science", defaultValue: "Science & Sources")) {
                     NavigationLink {
                         SourcesListView()
                     } label: {
-                        Label("Research Sources", systemImage: "book.fill")
+                        Label(L("settings.researchSources", defaultValue: "Research Sources"), systemImage: "book.fill")
                     }
                 }
 
                 // About
-                Section("About") {
+                Section(L("settings.about", defaultValue: "About")) {
                     HStack {
-                        Text("Version")
+                        Text(L("settings.version", defaultValue: "Version"))
                         Spacer()
                         Text("1.0.0")
                             .foregroundStyle(.secondary)
@@ -221,11 +227,11 @@ struct SettingsView: View {
 
                 // Danger zone
                 Section {
-                    Button("Generate New Plan", role: .destructive) {
+                    Button(L("settings.generateNewPlan", defaultValue: "Generate New Plan"), role: .destructive) {
                         regeneratePlan()
                     }
                 } footer: {
-                    Text("This will replace your current plan with a new one based on your updated settings.")
+                    Text(L("settings.generatePlanFooter", defaultValue: "This will replace your current plan with a new one based on your updated settings."))
                 }
             }
             .scrollContentBackground(.hidden)
@@ -233,7 +239,7 @@ struct SettingsView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .principal) {
-                    Text("Settings")
+                    Text(L("settings.title", defaultValue: "Settings"))
                         .font(.system(.headline, design: .rounded, weight: .semibold))
                 }
             }

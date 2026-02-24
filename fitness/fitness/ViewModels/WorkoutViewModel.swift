@@ -1,6 +1,7 @@
 import Foundation
 import SwiftData
 import SwiftUI
+import AudioToolbox
 
 @Observable
 final class WorkoutViewModel {
@@ -19,10 +20,24 @@ final class WorkoutViewModel {
     var showExerciseComplete: Bool = false
     var showWorkoutComplete: Bool = false
     var showEquipmentPicker: Bool = false
+    var showDeloadSuggestion: Bool = false
+    var deloadExerciseNames: [String] = []
+    var previousPerformance: (weight: Double, reps: Int)? = nil
+    var swapExerciseLog: ExerciseLog? = nil
 
     /// Whether the current active set is an AMRAP set
     var isCurrentSetAMRAP: Bool {
         activeSetLog?.setType == .amrap
+    }
+
+    /// Whether the current exercise uses dumbbells
+    var isCurrentExerciseDumbbell: Bool {
+        activeExerciseTemplate?.requiredEquipment.contains(.dumbbells) == true
+    }
+
+    /// Whether the current active set is a warmup set
+    var isCurrentSetWarmup: Bool {
+        activeSetLog?.setType == .warmup
     }
 
     private var restTimer: Timer?
@@ -82,7 +97,9 @@ final class WorkoutViewModel {
                 exerciseName: exercise.exerciseName,
                 targetSets: exercise.targetSets,
                 targetRepMin: exercise.targetRepMin,
-                targetRepMax: exercise.targetRepMax
+                targetRepMax: exercise.targetRepMax,
+                restSeconds: exercise.restSeconds,
+                supersetGroupId: exercise.supersetGroupId
             )
             log.session = session
             context.insert(log)
@@ -108,8 +125,23 @@ final class WorkoutViewModel {
         activeExerciseIndex = 0
         activeSetIndex = 0
 
+        // Sync rest timer sound preference
+        let userDescriptor = FetchDescriptor<UserProfile>()
+        if let user = try? context.fetch(userDescriptor).first {
+            restTimerSoundEnabled = user.restTimerSoundEnabled
+        }
+
         // Pre-fill weight from last session if available
         prefillWeightAndReps(context: context)
+
+        // Create warmup sets for compound exercises
+        for exercise in trainingDay.sortedExercises {
+            let exDef = ExerciseDatabase.shared.exercises.first { $0.name == exercise.exerciseName }
+            if let exDef, exDef.movementPattern.isCompound,
+               let log = session.exerciseLogs.first(where: { $0.exerciseName == exercise.exerciseName }) {
+                createWarmupSets(for: log, isDumbbell: exDef.requiredEquipment.contains(.dumbbells), context: context)
+            }
+        }
 
         try? context.save()
     }
@@ -177,6 +209,14 @@ final class WorkoutViewModel {
         activeExerciseIndex = 0
         activeSetIndex = 0
         prefillWeightAndReps(context: context)
+
+        // Create warmup sets for compound exercises
+        for exDef in exercises where exDef.movementPattern.isCompound {
+            if let log = session.exerciseLogs.first(where: { $0.exerciseName == exDef.name }) {
+                createWarmupSets(for: log, isDumbbell: exDef.requiredEquipment.contains(.dumbbells), context: context)
+            }
+        }
+
         try? context.save()
     }
 
@@ -210,16 +250,36 @@ final class WorkoutViewModel {
             showExerciseComplete = true
             advanceToNextExercise(context: context)
         } else {
+            let wasWarmup = setLog.setType == .warmup
             activeSetIndex += 1
-            // Pre-fill reps for the next set (keep same weight)
+
+            // Pre-fill reps and weight for the next set
             if let nextSet = activeSetLog {
                 if nextSet.setType == .amrap {
                     currentReps = 0 // User enters actual reps on AMRAP
+                } else if nextSet.setType == .warmup {
+                    currentReps = nextSet.targetRepMin
+                    currentWeight = nextSet.weight
                 } else {
                     currentReps = exerciseLog.targetRepMin
+                    // Transitioning from warmup to working: restore working weight
+                    if wasWarmup {
+                        let workingSets = exerciseLog.sortedSetLogs.filter { $0.setType == .working || $0.setType == .amrap }
+                        if let firstWorking = workingSets.first, firstWorking.weight > 0 {
+                            currentWeight = firstWorking.weight
+                        }
+                    }
                 }
             }
-            startRestTimer(seconds: activeExerciseRestTime)
+
+            // Superset: advance to partner exercise instead of resting
+            if let groupId = exerciseLog.supersetGroupId,
+               let partner = supersetPartner(for: exerciseLog, groupId: groupId) {
+                jumpToExercise(partner, context: context)
+            } else {
+                let restTime = wasWarmup ? WarmupProtocol.warmupRestSeconds : activeExerciseRestTime
+                startRestTimer(seconds: restTime)
+            }
         }
     }
 
@@ -262,6 +322,18 @@ final class WorkoutViewModel {
         stopRestTimer()
         showWorkoutComplete = true
         try? context.save()
+
+        // Check if any exercises need a deload
+        let recentSessions = user.sessions
+            .filter(\.isCompleted)
+            .sorted { $0.startedAt > $1.startedAt }
+        let exerciseNames = session.exerciseLogs.map(\.exerciseName)
+        deloadExerciseNames = exerciseNames.filter { name in
+            ProgressionEngine.shouldDeload(recentSessions: Array(recentSessions.prefix(10)), exerciseName: name)
+        }
+        if !deloadExerciseNames.isEmpty {
+            showDeloadSuggestion = true
+        }
     }
 
     func dismissWorkout() {
@@ -272,7 +344,7 @@ final class WorkoutViewModel {
     // MARK: - Rest Timer
 
     private var activeExerciseRestTime: Int {
-        90 // default; ideally read from planned exercise
+        activeExerciseLog?.restSeconds ?? 90
     }
 
     func startRestTimer(seconds: Int) {
@@ -293,14 +365,64 @@ final class WorkoutViewModel {
         stopRestTimer()
     }
 
+    var restTimerSoundEnabled: Bool = true
+
     func stopRestTimer() {
+        let wasResting = isResting && restTimeRemaining == 0
         restTimer?.invalidate()
         restTimer = nil
         isResting = false
         restTimeRemaining = 0
+
+        // Play audio cue when timer naturally completes
+        if wasResting && restTimerSoundEnabled {
+            AudioServicesPlaySystemSound(1007)
+        }
+    }
+
+    // MARK: - Exercise Counter
+
+    var exerciseCountText: String {
+        guard let session = activeSession else { return "" }
+        let total = session.exerciseLogs.count
+        let currentNum = activeExerciseIndex + 1
+        return "\(currentNum) of \(total)"
+    }
+
+    func loadPreviousPerformance(context: ModelContext) {
+        guard let exerciseLog = activeExerciseLog else {
+            previousPerformance = nil
+            return
+        }
+        let name = exerciseLog.exerciseName
+        let descriptor = FetchDescriptor<WorkoutSession>(
+            predicate: #Predicate { $0.isCompleted },
+            sortBy: [SortDescriptor(\.startedAt, order: .reverse)]
+        )
+        if let sessions = try? context.fetch(descriptor) {
+            for session in sessions.prefix(10) {
+                if let prevLog = session.exerciseLogs.first(where: { $0.exerciseName == name }),
+                   let bestSet = prevLog.bestSet {
+                    previousPerformance = (weight: bestSet.weight, reps: bestSet.repsCompleted)
+                    return
+                }
+            }
+        }
+        previousPerformance = nil
     }
 
     // MARK: - Helpers
+
+    private func supersetPartner(for current: ExerciseLog, groupId: UUID) -> ExerciseLog? {
+        guard let session = activeSession else { return nil }
+        let partners = session.sortedExerciseLogs.filter {
+            $0.supersetGroupId == groupId && $0.id != current.id && !$0.isCompleted && !$0.isSkipped
+        }
+        // Find the next partner that still has incomplete sets
+        return partners.first { log in
+            log.sortedSetLogs.contains { !$0.isCompleted }
+        }
+    }
 
     private func advanceToNextExercise(context: ModelContext) {
         guard let session = activeSession else { return }
@@ -325,6 +447,16 @@ final class WorkoutViewModel {
 
         // Look up exercise template for info sheet
         activeExerciseTemplate = ExerciseDatabase.shared.exercises.first { $0.name == name }
+
+        // Load previous performance for "last time" display
+        loadPreviousPerformance(context: context)
+
+        // Pre-fill warmup set weight and reps directly
+        if isCurrentSetWarmup, let warmupSet = activeSetLog {
+            currentReps = warmupSet.targetRepMin
+            currentWeight = warmupSet.weight
+            return
+        }
 
         // Pre-fill target reps (use mid-range for working sets, 0 for AMRAP so user enters actual)
         if isCurrentSetAMRAP {
@@ -352,6 +484,7 @@ final class WorkoutViewModel {
                         let isCompound = activeExerciseTemplate?.movementPattern.isCompound ?? true
                         currentWeight += isCompound ? 2.5 : 1.25
                     }
+                    updateWarmupWeights()
                     return
                 }
             }
@@ -361,12 +494,17 @@ final class WorkoutViewModel {
         let userDescriptor = FetchDescriptor<UserProfile>()
         if let user = try? context.fetch(userDescriptor).first, user.hasAnyMaxes {
             let targetReps = (exerciseLog.targetRepMin + exerciseLog.targetRepMax) / 2
-            if let prescribed = StrengthEstimator.prescribeWeight(
+            if var prescribed = StrengthEstimator.prescribeWeight(
                 exerciseName: name,
                 knownMaxes: user.knownMaxes,
                 targetReps: targetReps
             ) {
+                // Dumbbell exercises: halve weight (StrengthEstimator returns total)
+                if isCurrentExerciseDumbbell {
+                    prescribed = (prescribed / 2.0 / 2.5).rounded() * 2.5
+                }
                 currentWeight = prescribed
+                updateWarmupWeights()
                 return
             }
         }
@@ -378,5 +516,41 @@ final class WorkoutViewModel {
         }
 
         currentWeight = 0
+    }
+
+    // MARK: - Warmup Sets
+
+    func createWarmupSets(for exerciseLog: ExerciseLog, isDumbbell: Bool, context: ModelContext) {
+        // Determine working weight from first working set
+        let workingSets = exerciseLog.sortedSetLogs.filter { $0.setType == .working || $0.setType == .amrap }
+        let workingWeight = workingSets.first?.weight ?? currentWeight
+        guard workingWeight > 0 else { return }
+
+        let warmups = WarmupProtocol.warmupSets(workingWeight: workingWeight, isDumbbell: isDumbbell)
+        guard !warmups.isEmpty else { return }
+
+        for (i, warmup) in warmups.enumerated() {
+            let setLog = SetLog(
+                setNumber: -(warmups.count - i), // negative so they sort before working sets
+                weight: warmup.weight,
+                targetRepMin: warmup.reps,
+                targetRepMax: warmup.reps,
+                setType: .warmup
+            )
+            setLog.exerciseLog = exerciseLog
+            context.insert(setLog)
+        }
+    }
+
+    private func updateWarmupWeights() {
+        guard let exerciseLog = activeExerciseLog else { return }
+        let isDumbbell = isCurrentExerciseDumbbell
+        let warmupSets = exerciseLog.sortedSetLogs.filter { $0.setType == .warmup && !$0.isCompleted }
+        guard !warmupSets.isEmpty else { return }
+
+        let warmups = WarmupProtocol.warmupSets(workingWeight: currentWeight, isDumbbell: isDumbbell)
+        for (i, setLog) in warmupSets.enumerated() where i < warmups.count {
+            setLog.weight = warmups[i].weight
+        }
     }
 }

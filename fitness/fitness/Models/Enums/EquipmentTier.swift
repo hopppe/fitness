@@ -10,19 +10,19 @@ enum EquipmentTier: String, Codable, CaseIterable, Identifiable {
 
     var displayName: String {
         switch self {
-        case .fullGym: return String(localized: "equipment.fullGym", defaultValue: "Full Gym")
-        case .homeGym: return String(localized: "equipment.homeGym", defaultValue: "Home Gym")
-        case .minimal: return String(localized: "equipment.minimal", defaultValue: "Minimal Equipment")
-        case .bodyweightOnly: return String(localized: "equipment.bodyweight", defaultValue: "Bodyweight Only")
+        case .fullGym: return L("equipment.fullGym", defaultValue: "Full Gym")
+        case .homeGym: return L("equipment.homeGym", defaultValue: "Home Gym")
+        case .minimal: return L("equipment.minimal", defaultValue: "Minimal Equipment")
+        case .bodyweightOnly: return L("equipment.bodyweight", defaultValue: "Bodyweight Only")
         }
     }
 
     var subtitle: String {
         switch self {
-        case .fullGym: return String(localized: "equipment.fullGym.sub", defaultValue: "Barbells, dumbbells, cables, machines")
-        case .homeGym: return String(localized: "equipment.homeGym.sub", defaultValue: "Dumbbells, bench, pull-up bar")
-        case .minimal: return String(localized: "equipment.minimal.sub", defaultValue: "Resistance bands, bodyweight")
-        case .bodyweightOnly: return String(localized: "equipment.bodyweight.sub", defaultValue: "No equipment needed")
+        case .fullGym: return L("equipment.fullGym.sub", defaultValue: "Barbells, dumbbells, cables, machines")
+        case .homeGym: return L("equipment.homeGym.sub", defaultValue: "Dumbbells, bench, pull-up bar")
+        case .minimal: return L("equipment.minimal.sub", defaultValue: "Resistance bands, bodyweight")
+        case .bodyweightOnly: return L("equipment.bodyweight.sub", defaultValue: "No equipment needed")
         }
     }
 
@@ -61,16 +61,16 @@ enum Equipment: String, Codable, CaseIterable, Identifiable {
 
     var displayName: String {
         switch self {
-        case .barbell: return String(localized: "equip.barbell", defaultValue: "Barbell")
-        case .dumbbells: return String(localized: "equip.dumbbells", defaultValue: "Dumbbells")
-        case .cables: return String(localized: "equip.cables", defaultValue: "Cables")
-        case .machines: return String(localized: "equip.machines", defaultValue: "Machines")
-        case .bench: return String(localized: "equip.bench", defaultValue: "Bench")
-        case .pullUpBar: return String(localized: "equip.pullUpBar", defaultValue: "Pull-up Bar")
-        case .resistanceBands: return String(localized: "equip.bands", defaultValue: "Resistance Bands")
-        case .bodyweight: return String(localized: "equip.bodyweight", defaultValue: "Bodyweight")
-        case .kettlebell: return String(localized: "equip.kettlebell", defaultValue: "Kettlebell")
-        case .dipStation: return String(localized: "equip.dipStation", defaultValue: "Dip Station")
+        case .barbell: return L("equip.barbell", defaultValue: "Barbell")
+        case .dumbbells: return L("equip.dumbbells", defaultValue: "Dumbbells")
+        case .cables: return L("equip.cables", defaultValue: "Cables")
+        case .machines: return L("equip.machines", defaultValue: "Machines")
+        case .bench: return L("equip.bench", defaultValue: "Bench")
+        case .pullUpBar: return L("equip.pullUpBar", defaultValue: "Pull-up Bar")
+        case .resistanceBands: return L("equip.bands", defaultValue: "Resistance Bands")
+        case .bodyweight: return L("equip.bodyweight", defaultValue: "Bodyweight")
+        case .kettlebell: return L("equip.kettlebell", defaultValue: "Kettlebell")
+        case .dipStation: return L("equip.dipStation", defaultValue: "Dip Station")
         }
     }
 }

@@ -159,6 +159,74 @@ final class ProgressViewModel {
             .sorted { $0.date > $1.date }
     }
 
+    // MARK: - Weekly Volume by Muscle Group
+
+    struct MuscleVolumeData: Identifiable {
+        let id = UUID()
+        let muscle: MuscleGroup
+        let weeklySets: Int
+    }
+
+    func weeklyVolumeByMuscle(user: UserProfile) -> [MuscleVolumeData] {
+        let startOfWeek = Calendar.current.dateInterval(of: .weekOfYear, for: Date())?.start ?? Date()
+        let thisWeekSessions = user.sessions.filter { $0.isCompleted && $0.startedAt >= startOfWeek }
+
+        var setsByMuscle: [MuscleGroup: Int] = [:]
+        for session in thisWeekSessions {
+            for log in session.exerciseLogs.filter(\.isCompleted) {
+                let completedSets = log.setLogs.filter(\.isCompleted).count
+                if let def = ExerciseDatabase.shared.exercises.first(where: { $0.name == log.exerciseName }) {
+                    for muscle in def.primaryMuscles {
+                        setsByMuscle[muscle, default: 0] += completedSets
+                    }
+                }
+            }
+        }
+
+        return setsByMuscle
+            .map { MuscleVolumeData(muscle: $0.key, weeklySets: $0.value) }
+            .sorted { $0.weeklySets > $1.weeklySets }
+    }
+
+    // MARK: - Per-Exercise Progress
+
+    enum TrendDirection {
+        case up, down, flat
+    }
+
+    func topExercises(user: UserProfile, limit: Int = 6) -> [(name: String, trend: TrendDirection)] {
+        var latestByExercise: [String: [ExerciseProgress]] = [:]
+        for session in user.sessions.filter(\.isCompleted).sorted(by: { $0.startedAt < $1.startedAt }) {
+            for log in session.exerciseLogs {
+                if let e1rm = log.estimated1RM, e1rm > 0 {
+                    latestByExercise[log.exerciseName, default: []].append(
+                        ExerciseProgress(exerciseName: log.exerciseName, estimated1RM: e1rm, date: session.startedAt)
+                    )
+                }
+            }
+        }
+
+        return latestByExercise
+            .sorted { ($0.value.last?.estimated1RM ?? 0) > ($1.value.last?.estimated1RM ?? 0) }
+            .prefix(limit)
+            .map { entry in
+                let history = entry.value
+                let trend: TrendDirection
+                if history.count >= 2 {
+                    let last = history[history.count - 1].estimated1RM
+                    let prev = history[history.count - 2].estimated1RM
+                    trend = last > prev ? .up : (last < prev ? .down : .flat)
+                } else {
+                    trend = .flat
+                }
+                return (name: entry.key, trend: trend)
+            }
+    }
+
+    func exerciseHistory(user: UserProfile, name: String) -> [ExerciseProgress] {
+        estimated1RMHistory(user: user, exerciseName: name)
+    }
+
     // MARK: - Estimated 1RM Summary (Big 3)
 
     struct LiftMax: Identifiable {

@@ -1,0 +1,334 @@
+/* Onboarding */
+"onboarding.language" = "Language";
+"onboarding.experience" = "Experience";
+"onboarding.goal" = "Your Goal";
+"onboarding.equipment" = "Equipment";
+"onboarding.schedule" = "Schedule";
+"onboarding.strength" = "Your Strength";
+"onboarding.goals" = "Your Goals";
+"onboarding.generating" = "Building Your Plan";
+"onboarding.welcome" = "You're All Set";
+"onboarding.complete" = "Ready!";
+"onboarding.back" = "Back";
+"onboarding.next" = "Next";
+"onboarding.generatePlan" = "Generate Plan";
+"onboarding.trainingDays" = "Training Days Per Week";
+"onboarding.sessionDuration" = "Session Duration";
+"onboarding.enterMaxes" = "Enter your known or estimated maxes";
+"onboarding.skipMaxes" = "Skip any you don't know — we'll estimate from your workouts";
+"onboarding.estimatedFromBench" = "Estimated from your bench press:";
+"onboarding.setTargets" = "Set targets to track your progress toward";
+"onboarding.allOptional" = "All fields are optional — you can set or change these later in Settings";
+"onboarding.buildingPlan" = "Building your personalized plan...";
+"onboarding.analyzingGoal" = "Analyzing your goal";
+"onboarding.selectingExercises" = "Selecting exercises for your equipment";
+"onboarding.optimizingSets" = "Optimizing sets & reps from research";
+"onboarding.planReady" = "Your Plan is Ready";
+"onboarding.planSubtitle" = "Built from peer-reviewed research to match your goals";
+"onboarding.yourWeek" = "YOUR WEEK";
+"onboarding.howItWorks" = "HOW IT WORKS";
+"onboarding.letsGo" = "Let's Go";
+"onboarding.rest" = "Rest";
+
+/* Home Greetings */
+"home.greeting.morning" = "Good Morning";
+"home.greeting.afternoon" = "Good Afternoon";
+"home.greeting.evening" = "Good Evening";
+
+/* Tabs */
+"tab.home" = "Home";
+"tab.calendar" = "Calendar";
+"tab.progress" = "Progress";
+"tab.settings" = "Settings";
+
+/* Home */
+"home.todaysWorkout" = "Today's Workout";
+"home.exercises" = "exercises";
+"home.noGym" = "No gym? Adapt workout";
+"home.thisWeek" = "THIS WEEK";
+"home.workouts" = "workouts";
+"home.currentPlan" = "CURRENT PLAN";
+"home.details" = "Details";
+"home.deloadWeek" = "Deload week — recover and come back stronger";
+"home.readyToTrain" = "Ready to train?";
+
+/* Fitness Goals */
+"goal.buildMuscle" = "Build Muscle";
+"goal.getLean" = "Get Lean / Toned";
+"goal.buildStrength" = "Build Strength";
+"goal.loseWeight" = "Lose Weight";
+"goal.generalFitness" = "General Fitness";
+"goal.buildMuscle.sub" = "Hypertrophy-focused training";
+"goal.getLean.sub" = "Build muscle, lose fat";
+"goal.buildStrength.sub" = "Heavy compounds, low reps";
+"goal.loseWeight.sub" = "Fat loss with muscle preservation";
+"goal.generalFitness.sub" = "Strength + conditioning + power";
+
+/* Experience Levels */
+"experience.beginner" = "Complete Beginner";
+"experience.some" = "Some Experience";
+"experience.intermediate" = "Intermediate";
+"experience.advanced" = "Advanced";
+"experience.beginner.sub" = "New to lifting or less than 3 months";
+"experience.some.sub" = "3-12 months of consistent training";
+"experience.intermediate.sub" = "1-3 years of structured training";
+"experience.advanced.sub" = "3+ years with periodized programming";
+
+/* Equipment Tiers */
+"equipment.fullGym" = "Full Gym";
+"equipment.homeGym" = "Home Gym";
+"equipment.minimal" = "Minimal Equipment";
+"equipment.bodyweight" = "Bodyweight Only";
+"equipment.fullGym.sub" = "Barbells, dumbbells, cables, machines";
+"equipment.homeGym.sub" = "Dumbbells, bench, pull-up bar";
+"equipment.minimal.sub" = "Resistance bands, bodyweight";
+"equipment.bodyweight.sub" = "No equipment needed";
+
+/* Equipment Items */
+"equip.barbell" = "Barbell";
+"equip.dumbbells" = "Dumbbells";
+"equip.cables" = "Cables";
+"equip.machines" = "Machines";
+"equip.bench" = "Bench";
+"equip.pullUpBar" = "Pull-up Bar";
+"equip.bands" = "Resistance Bands";
+"equip.bodyweight" = "Bodyweight";
+"equip.kettlebell" = "Kettlebell";
+"equip.dipStation" = "Dip Station";
+
+/* Muscle Groups */
+"muscle.chest" = "Chest";
+"muscle.back" = "Back";
+"muscle.quads" = "Quads";
+"muscle.hamstrings" = "Hamstrings";
+"muscle.glutes" = "Glutes";
+"muscle.shoulders" = "Shoulders";
+"muscle.biceps" = "Biceps";
+"muscle.triceps" = "Triceps";
+"muscle.abs" = "Abs";
+"muscle.calves" = "Calves";
+"muscle.forearms" = "Forearms";
+"muscle.traps" = "Traps";
+
+/* Workout */
+"workout.rest" = "Rest";
+"workout.skip" = "Skip";
+"workout.upNext" = "Up Next";
+"workout.completed" = "Completed";
+"workout.completeWorkout" = "Complete Workout";
+"workout.end" = "End";
+"workout.complete" = "%@ Complete";
+"workout.set" = "Set";
+"workout.weight" = "Weight";
+"workout.reps" = "Reps";
+"workout.max" = "MAX";
+"workout.amrap" = "AMRAP";
+"workout.amrapHint" = "Last set — go all out! Enter how many reps you actually completed.";
+"workout.addSet" = "Add Set";
+"workout.swapExercise" = "Swap Exercise";
+"workout.skipExercise" = "Skip Exercise";
+"workout.deloadTitle" = "Deload Suggested";
+"workout.deloadMessage" = "You've been struggling on: %@. Consider a deload week to recover and come back stronger.";
+"workout.done" = "DONE";
+"workout.workoutComplete" = "WORKOUT\nCOMPLETE";
+"workout.continue" = "CONTINUE";
+"workout.duration" = "Duration";
+"workout.totalSets" = "Total Sets";
+"workout.volume" = "Volume";
+"workout.ss" = "SS";
+"workout.lastTime" = "Last time:";
+"workout.title" = "Workout";
+"workout.exercise" = "Exercise";
+"workout.week" = "Week";
+"workout.of" = "of";
+"workout.amrapFull" = "as many reps as possible";
+"workout.logAmrapSet" = "Log AMRAP Set";
+"workout.doneWithSet" = "Done with Set";
+
+/* Progress */
+"progress.title" = "Progress";
+"progress.workouts" = "Workouts";
+"progress.thisWeek" = "This Week";
+"progress.streak" = "Streak";
+"progress.days" = "days";
+"progress.latestWeight" = "Latest Weight";
+"progress.bodyWeight" = "BODY WEIGHT";
+"progress.goal" = "Goal";
+"progress.notEnoughData" = "Not Enough Data";
+"progress.logWeighIns" = "Log at least 2 weigh-ins to see your trend";
+"progress.workoutVolume" = "WORKOUT VOLUME";
+"progress.noWorkoutData" = "No Workout Data";
+"progress.completeForVolume" = "Complete workouts to see your volume trend";
+"progress.recentWorkouts" = "RECENT WORKOUTS";
+"progress.noWorkoutsYet" = "No Workouts Yet";
+"progress.startFirst" = "Start your first workout to track progress";
+"progress.estimated1RM" = "ESTIMATED 1RM";
+"progress.noStrengthData" = "No Strength Data";
+"progress.completeForMaxes" = "Complete workouts to see estimated maxes";
+"progress.cardioFitness" = "CARDIO FITNESS";
+"progress.logRun" = "Log Run";
+"progress.noCardioData" = "No Cardio Data";
+"progress.logRunForVO2" = "Log a run to estimate your VO2max";
+"progress.1rmProgress" = "1RM PROGRESS";
+"progress.benchGoal" = "Bench Goal";
+"progress.squatGoal" = "Squat Goal";
+"progress.deadliftGoal" = "Deadlift Goal";
+"progress.logMoreWorkouts" = "Log more workouts to see strength trends";
+"progress.exerciseProgress" = "EXERCISE PROGRESS";
+"progress.completeForExercise" = "Complete workouts to see exercise progress";
+"progress.notEnoughForChart" = "Not enough data for chart";
+"progress.muscleVolume" = "MUSCLE VOLUME (THIS WEEK)";
+"progress.noVolumeData" = "No Volume Data";
+"progress.completeForMuscle" = "Complete workouts this week to track muscle volume";
+"progress.sets" = "sets";
+"progress.mev" = "MEV";
+"progress.overMRV" = "Over MRV";
+"progress.logWeight" = "Log Weight";
+"progress.save" = "Save";
+"progress.cancel" = "Cancel";
+"progress.range" = "Range";
+"progress.bench" = "Bench";
+"progress.squat" = "Squat";
+"progress.deadlift" = "Deadlift";
+
+/* Settings */
+"settings.title" = "Settings";
+"settings.profile" = "Profile";
+"settings.experience" = "Experience";
+"settings.goal" = "Goal";
+"settings.equipment" = "Equipment";
+"settings.theme" = "Theme";
+"settings.notifications" = "Notifications";
+"settings.workoutReminders" = "Workout Reminders";
+"settings.remindersFooter" = "Get reminded before scheduled workouts.";
+"settings.reminderTime" = "Reminder Time";
+"settings.preferences" = "Preferences";
+"settings.language" = "Language";
+"settings.strengthMaxes" = "Strength Maxes";
+"settings.benchPress" = "Bench Press";
+"settings.squat" = "Squat";
+"settings.deadlift" = "Deadlift";
+"settings.bodyweight" = "Bodyweight";
+"settings.maxesFooter" = "Enter your 1RM in %@. These are used to prescribe working weights.";
+"settings.goals" = "Goals";
+"settings.goalBodyweight" = "Goal Bodyweight";
+"settings.goalBench" = "Goal Bench Press";
+"settings.goalSquat" = "Goal Squat";
+"settings.goalDeadlift" = "Goal Deadlift";
+"settings.goalsFooter" = "Set target values to see goal lines on your progress charts. Clear a field to remove the goal.";
+"settings.units" = "Units & Preferences";
+"settings.useMetric" = "Use Metric (kg)";
+"settings.restTimerSound" = "Rest Timer Sound";
+"settings.science" = "Science & Sources";
+"settings.researchSources" = "Research Sources";
+"settings.about" = "About";
+"settings.version" = "Version";
+"settings.generateNewPlan" = "Generate New Plan";
+"settings.generatePlanFooter" = "This will replace your current plan with a new one based on your updated settings.";
+
+/* Exercise Library */
+"library.exercises" = "Exercises";
+"library.allMuscles" = "All Muscles";
+"library.allEquipment" = "All Equipment";
+"library.anyDifficulty" = "Any Difficulty";
+"library.clearFilters" = "Clear Filters";
+"library.searchExercises" = "Search exercises";
+"library.musclesTargeted" = "Muscles Targeted";
+"library.secondary" = "Secondary:";
+"library.howToPerform" = "How to Perform";
+"library.commonMistakes" = "Common Mistakes";
+"library.videoComingSoon" = "Video Coming Soon";
+"library.done" = "Done";
+
+/* Plans */
+"plans.trainingDays" = "Training Days";
+"plans.whyThisWorks" = "Why This Works";
+"plans.current" = "Current";
+"plans.alternatives" = "Alternatives";
+"plans.noAlternatives" = "No other exercises match this movement pattern with your equipment";
+"plans.addToDay" = "Add to Training Day";
+"plans.daysPerWeek" = "Days/Week";
+"plans.cycle" = "Cycle";
+"plans.edit" = "Edit";
+"plans.start" = "Start";
+"plans.addExercise" = "Add Exercise";
+
+/* Calendar */
+"calendar.title" = "Calendar";
+"calendar.upcoming" = "UPCOMING";
+"calendar.today" = "Today";
+"calendar.weekView" = "WEEK VIEW";
+"calendar.noWorkout" = "No workout scheduled";
+"calendar.assignWorkout" = "Assign a workout:";
+"calendar.createPlanFirst" = "Create a plan first to schedule workouts.";
+"calendar.startWorkout" = "Start Workout";
+"calendar.removeFromSchedule" = "Remove from Schedule";
+
+/* Cardio */
+"cardio.activity" = "Activity";
+"cardio.distance" = "Distance";
+"cardio.km" = "km";
+"cardio.duration" = "Duration";
+"cardio.heartRate" = "Heart Rate (optional)";
+"cardio.averageHR" = "Average HR";
+"cardio.bpm" = "bpm";
+"cardio.notes" = "Notes";
+"cardio.cooperTest" = "Run as far as you can in exactly 12 minutes. Enter the total distance above. VO2max will be calculated automatically using the Cooper Test formula.";
+"cardio.logRun" = "Log Run";
+"cardio.cancel" = "Cancel";
+"cardio.save" = "Save";
+
+/* Adapt Equipment */
+"adapt.title" = "Adapt Equipment";
+"adapt.subtitle" = "Exercises will be swapped to match your available equipment";
+"adapt.startAdapted" = "Start Adapted Workout";
+
+/* Onboarding Welcome Tips */
+"tip.startWorkout" = "Start a Workout";
+"tip.startWorkoutDetail" = "Tap the quick-start card on the Home tab to begin today's session";
+"tip.trackProgress" = "Track Progress";
+"tip.trackProgressDetail" = "Your estimated 1RM, volume, and body weight are tracked automatically";
+"tip.autoProgression" = "Auto Progression";
+"tip.autoProgressionDetail" = "Hit your reps and RPE targets, and the app increases weight for you next session";
+"tip.deloadWeeks" = "Deload Weeks";
+"tip.deloadWeeksDetail" = "Every few weeks, volume drops automatically so you recover and grow";
+
+/* Strength Inputs */
+"strength.bodyweight" = "Bodyweight";
+"strength.benchPress" = "Bench Press";
+"strength.squat" = "Squat";
+"strength.deadlift" = "Deadlift";
+"strength.1rmHint" = "1RM or best estimate";
+
+/* Common */
+"common.exercises" = "exercises";
+"common.sets" = "sets";
+"common.done" = "Done";
+"common.cancel" = "Cancel";
+"common.save" = "Save";
+"common.ok" = "OK";
+
+/* Exercise Info */
+"exerciseInfo.mediaComingSoon" = "Diagrams & Videos Coming Soon";
+"exerciseInfo.musclesWorked" = "Muscles Worked";
+
+/* Exercise Swap */
+"swap.noAlternatives" = "No Alternatives";
+"swap.difficulty" = "Difficulty";
+
+/* Add Exercise */
+"addExercise.sets" = "Sets";
+"addExercise.minReps" = "Min Reps";
+"addExercise.maxReps" = "Max Reps";
+"addExercise.configure" = "Configure";
+
+/* Exercise Progress Detail */
+"exerciseProgress.bestSets" = "BEST SETS";
+"exerciseProgress.noData" = "No Data Yet";
+"exerciseProgress.completeToSee" = "Complete workouts with";
+"exerciseProgress.toSeeProgress" = "to see progress";
+
+/* Cardio Extra */
+"cardio.type" = "Type";
+"cardio.distanceAndDuration" = "Distance & Duration";
+"cardio.howDidItFeel" = "How did it feel?";
